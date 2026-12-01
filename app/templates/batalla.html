@@ -14,25 +14,25 @@
 
     <div class="contrincante">
 
-        <h2>{{ pokemon_rival.nombre|capitalize }}</h2>
+        <h2>{{ pokemon_rival.name|capitalize }}</h2>
 
-        {% for stat in pokemon_rival.estadisticas %}
+        {% for stat in pokemon_rival.stats %}
             {% if stat.name == 'hp' %}
                 <p>PS {{ stat.value }}/{{ stat.value }}</p>
             {% endif %}
         {% endfor %}
 
-        <img src="{{ pokemon_rival.sprites.front_default }}" alt="{{ pokemon_rival.nombre|capitalize }}">
+        <img src="{{ pokemon_rival.sprites.front_default }}" alt="{{ pokemon_rival.name|capitalize }}">
 
     </div>
 
     <div class="contrincante">
 
-        <img src="{{ pokemon_elegido.sprites.back_default }}" alt="{{ pokemon_elegido.nombre|capitalize }} de espaldas">
+        <img src="{{ pokemon_elegido.sprites.back_default }}" alt="{{ pokemon_elegido.name|capitalize }} de espaldas">
 
-        <h2>{{ pokemon_elegido.nombre|capitalize }}</h2>
+        <h2>{{ pokemon_elegido.name|capitalize }}</h2>
 
-        {% for stat in pokemon_elegido.estadisticas %}
+        {% for stat in pokemon_elegido.stats %}
             {% if stat.name == 'hp' %}
                 <p>PS {{ stat.value }}/{{ stat.value }}</p>
             {% endif %}
@@ -43,8 +43,8 @@
 </div>
 
 <p>
-    ¡{{ pokemon_elegido.nombre|capitalize }} de {{ trainer }}
-    se enfrenta a {{ pokemon_rival.nombre|capitalize }}!
+    ¡{{ pokemon_elegido.name|capitalize }} de {{ trainer }}
+    se enfrenta a {{ pokemon_rival.name|capitalize }}!
 </p>
 
 <h2>Sus cuatro ataques</h2>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block titulo %}
-{{ pokemon.nombre|capitalize }}
+{{ pokemon.name|capitalize }}
 {% endblock %}
 
 {% block clase_main %}
@@ -16,7 +16,7 @@ detalle
         N.º {{ pokemon.id }}
     </p>
 
-    <h1>{{ pokemon.nombre|capitalize }}</h1>
+    <h1>{{ pokemon.name|capitalize }}</h1>
 
 </div>
 
@@ -24,27 +24,27 @@ detalle
 
     <div class="imagen-detalle">
 
-        <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.nombre|capitalize }}">
+        <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.name|capitalize }}">
 
         <div class="galeria-detalle">
 
             <figure>
-                <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.nombre|capitalize }} de frente">
+                <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.name|capitalize }} de frente">
                 <figcaption>Frente</figcaption>
             </figure>
 
             <figure>
-                <img src="{{ pokemon.sprites.back_default }}" alt="{{ pokemon.nombre|capitalize }} de espaldas">
+                <img src="{{ pokemon.sprites.back_default }}" alt="{{ pokemon.name|capitalize }} de espaldas">
                 <figcaption>Espalda</figcaption>
             </figure>
 
             <figure>
-                <img src="{{ pokemon.sprites.front_shiny }}" alt="{{ pokemon.nombre|capitalize }} shiny de frente">
+                <img src="{{ pokemon.sprites.front_shiny }}" alt="{{ pokemon.name|capitalize }} shiny de frente">
                 <figcaption>Frente shiny</figcaption>
             </figure>
 
             <figure>
-                <img src="{{ pokemon.sprites.back_shiny }}" alt="{{ pokemon.nombre|capitalize }} shiny de espaldas">
+                <img src="{{ pokemon.sprites.back_shiny }}" alt="{{ pokemon.name|capitalize }} shiny de espaldas">
                 <figcaption>Espalda shiny</figcaption>
             </figure>
 
@@ -58,12 +58,12 @@ detalle
 
         <p>
             <strong>Altura:</strong>
-            {{ pokemon.altura }}
+            {{ pokemon.height }}
         </p>
 
         <p>
             <strong>Peso:</strong>
-            {{ pokemon.peso }}
+            {{ pokemon.weight }}
         </p>
 
         <p>

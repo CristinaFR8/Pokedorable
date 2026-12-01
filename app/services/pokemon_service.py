@@ -127,7 +127,7 @@ def obtener_pokemon_por_nombre(nombre):
     pokemons = obtener_todos_pokemons()
 
     for pokemon in pokemons:
-        if pokemon.nombre.lower() == nombre.lower():
+        if pokemon.name.lower() == nombre.lower():
             return pokemon
 
     return None
@@ -166,15 +166,15 @@ def traducir_ataques(ataques):
     for ataque in ataques:
         ataque_traducido = {
             "nombre": TRADUCCION_ATAQUES.get(
-                ataque.nombre,
-                ataque.nombre.replace("-", " ").title()
+                ataque.name,
+                ataque.name.replace("-", " ").title()
             ),
             "tipo": TRADUCCION_TIPOS.get(
-                ataque.tipo,
-                ataque.tipo.title()
+                ataque.type,
+                ataque.type.title()
             ),
-            "precision": ataque.precision,
-            "potencia": ataque.potencia
+            "precision": ataque.accuracy,
+            "potencia": ataque.power
         }
 
         ataques_traducidos.append(ataque_traducido)
@@ -187,10 +187,10 @@ def filtrar_pokemons(nombre="", tipo=""):
     pokemons_filtrados = []
 
     for pokemon in pokemons:
-        coincide_nombre = nombre.lower() in pokemon.nombre.lower()
+        coincide_nombre = nombre.lower() in pokemon.name.lower()
 
         coincide_tipo = (
-            tipo == "" or tipo.lower() in pokemon.tipos
+            tipo == "" or tipo.lower() in pokemon.types
         )
 
         if coincide_nombre and coincide_tipo:
@@ -204,7 +204,7 @@ def obtener_tipos_disponibles():
     tipos_disponibles = {}
 
     for pokemon in pokemons:
-        for tipo in pokemon.tipos:
+        for tipo in pokemon.types:
             tipos_disponibles[tipo] = TRADUCCION_TIPOS.get(
                 tipo,
                 tipo.title()
@@ -219,7 +219,7 @@ def obtener_datos_pokedex(nombre="", tipo=""):
     tipos_pokemons = []
 
     for pokemon in pokemons_filtrados:
-        tipos_pokemons.append(traducir_tipos(pokemon.tipos))
+        tipos_pokemons.append(traducir_tipos(pokemon.types))
 
     return (
         pokemons_filtrados,
@@ -234,9 +234,9 @@ def obtener_datos_detalle_pokemon(id):
     if pokemon is None:
         return None, [], [], []
 
-    tipos_traducidos = traducir_tipos(pokemon.tipos)
-    estadisticas_traducidas = traducir_estadisticas(pokemon.estadisticas)
-    ataques_traducidos = traducir_ataques(pokemon.ataques)
+    tipos_traducidos = traducir_tipos(pokemon.types)
+    estadisticas_traducidas = traducir_estadisticas(pokemon.stats)
+    ataques_traducidos = traducir_ataques(pokemon.moves)
 
     return (
         pokemon,
@@ -261,4 +261,4 @@ def obtener_pokemon_rival(id_pokemon):
 
 
 def obtener_ataques_aleatorios(pokemon):
-    return random.sample(pokemon.ataques, 4)
+    return random.sample(pokemon.moves, 4)

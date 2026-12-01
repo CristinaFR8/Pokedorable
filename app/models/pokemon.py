@@ -1,33 +1,32 @@
 class Pokemon:
-    def __init__(self, id, nombre, altura, peso,
-                 estadisticas, sprites, tipos, ataques):
+    def __init__(self, id, name, height, weight, stats, sprites, types, moves):
         self.id = id
-        self.nombre = nombre
-        self.altura = altura
-        self.peso = peso
-        self.estadisticas = estadisticas
+        self.name = name
+        self.height = height
+        self.weight = weight
+        self.stats = stats
         self.sprites = sprites
-        self.tipos = tipos
-        self.ataques = ataques
+        self.types = types
+        self.moves = moves
 
-    def clasificar_peso(self):
-        if self.peso < 20:
+    def classify_weight(self):
+        if self.weight < 20:
             return "Ligero"
-        elif self.peso <= 60:
+        elif self.weight <= 60:
             return "Medio"
         else:
             return "Pesado"
 
-    def calcular_total_estadisticas(self):
+    def total_stats(self):
         total = 0
 
-        for estadistica in self.estadisticas:
-            total += estadistica["value"]
+        for stat in self.stats:
+            total += stat["value"]
 
         return total
 
     def max_hp(self):
-        for stat in self.estadisticas:
+        for stat in self.stats:
             if stat["name"] == "hp":
                 return stat["value"]
 

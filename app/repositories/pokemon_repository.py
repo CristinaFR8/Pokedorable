@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from app.models.pokemon import Pokemon
-from app.models.movimiento import Movimiento
+from app.models.movimiento import Move
 
 
 RUTA_JSON = (
@@ -22,7 +22,7 @@ def cargar_pokemons():
         ataques = []
 
         for ataque in dato["moves"]:
-            movimiento = Movimiento(
+            movimiento = Move(
                 ataque["name"],
                 ataque["type"],
                 ataque["accuracy"],

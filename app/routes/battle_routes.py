@@ -60,7 +60,7 @@ def listado_pokemons():
         trainer=session.get("trainer"),
         error=error,
         pokemon_seleccionado=(
-            pokemon_actual.nombre if pokemon_actual else ""
+            pokemon_actual.name if pokemon_actual else ""
         ),
         nombre_filtro=nombre_filtro,
         tipo_filtro=tipo_filtro
@@ -129,7 +129,7 @@ def detalle_pokemon(id):
         tipos_traducidos=tipos_traducidos,
         estadisticas_traducidas=estadisticas_traducidas,
         ataques_traducidos=ataques_traducidos,
-        clasificacion_peso=pokemon.clasificar_peso(),
-        total_estadisticas=pokemon.calcular_total_estadisticas(),
+        clasificacion_peso=pokemon.classify_weight(),
+        total_estadisticas=pokemon.total_stats(),
         trainer=session.get("trainer")
     )

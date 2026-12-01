@@ -25,7 +25,7 @@ inicio
     <div class="estado estado-enemigo">
 
         <strong>
-            {{ pokemon_destacado.nombre|capitalize }}
+            {{ pokemon_destacado.name|capitalize }}
         </strong>
 
         <div class="barra">
@@ -33,14 +33,14 @@ inicio
         </div>
 
         <span>
-            PS {{ pokemon_destacado.estadisticas[0].value }}/{{ pokemon_destacado.estadisticas[0].value }}
+            PS {{ pokemon_destacado.stats[0].value }}/{{ pokemon_destacado.stats[0].value }}
         </span>
 
     </div>
 
     <div class="campo campo-enemigo">
 
-        <img src="{{ pokemon_destacado.sprites.front_default }}" alt="{{ pokemon_destacado.nombre|capitalize }}">
+        <img src="{{ pokemon_destacado.sprites.front_default }}" alt="{{ pokemon_destacado.name|capitalize }}">
 
         <div class="suelo"></div>
 
@@ -48,7 +48,7 @@ inicio
 
     <div class="campo campo-aliado">
 
-        <img src="{{ pokemon_aliado.sprites.back_default }}" alt="{{ pokemon_aliado.nombre|capitalize }} de espaldas">
+        <img src="{{ pokemon_aliado.sprites.back_default }}" alt="{{ pokemon_aliado.name|capitalize }} de espaldas">
 
         <div class="suelo"></div>
 
@@ -57,7 +57,7 @@ inicio
     <div class="estado estado-aliado">
 
         <strong>
-            {{ pokemon_aliado.nombre|capitalize }}
+            {{ pokemon_aliado.name|capitalize }}
         </strong>
 
         <div class="barra">
@@ -65,7 +65,7 @@ inicio
         </div>
 
         <span>
-            PS {{ pokemon_aliado.estadisticas[0].value }}/{{ pokemon_aliado.estadisticas[0].value }}
+            PS {{ pokemon_aliado.stats[0].value }}/{{ pokemon_aliado.stats[0].value }}
         </span>
 
     </div>
@@ -78,7 +78,7 @@ inicio
 
         <p>
             ¡Un
-            <strong>{{ pokemon_destacado.nombre|capitalize }}</strong>
+            <strong>{{ pokemon_destacado.name|capitalize }}</strong>
             salvaje apareció!
 
             <br><br>
