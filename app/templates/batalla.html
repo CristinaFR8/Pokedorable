@@ -16,11 +16,9 @@
 
         <h2>{{ pokemon_rival.name|capitalize }}</h2>
 
-        {% for stat in pokemon_rival.stats %}
-            {% if stat.name == 'hp' %}
-                <p>PS {{ stat.value }}/{{ stat.value }}</p>
-            {% endif %}
-        {% endfor %}
+        <p>
+            PS {{ battle.current_hp(1) }}/{{ pokemon_rival.max_hp() }}
+        </p>
 
         <img src="{{ pokemon_rival.sprites.front_default }}" alt="{{ pokemon_rival.name|capitalize }}">
 
@@ -32,11 +30,9 @@
 
         <h2>{{ pokemon_elegido.name|capitalize }}</h2>
 
-        {% for stat in pokemon_elegido.stats %}
-            {% if stat.name == 'hp' %}
-                <p>PS {{ stat.value }}/{{ stat.value }}</p>
-            {% endif %}
-        {% endfor %}
+        <p>
+            PS {{ battle.current_hp(0) }}/{{ pokemon_elegido.max_hp() }}
+        </p>
 
     </div>
 
@@ -46,6 +42,10 @@
     ¡{{ pokemon_elegido.name|capitalize }} de {{ trainer }}
     se enfrenta a {{ pokemon_rival.name|capitalize }}!
 </p>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
 
 <h2>Sus cuatro ataques</h2>
 
@@ -87,11 +87,50 @@
             {% endif %}
         </span>
 
+        <form method="POST" action="{{ url_for('battle.batalla') }}">
+
+            <button type="submit"
+                    name="move"
+                    value="{{ ataque.nombre_original }}"
+                    {% if battle.is_over() %}disabled{% endif %}>
+                Atacar
+            </button>
+
+        </form>
+
     </div>
 
     {% endfor %}
 
 </div>
+
+<h2>Historial de la batalla</h2>
+
+{% if battle.turns %}
+
+    <ol>
+        {% for mensaje in battle.log() %}
+            <li>{{ mensaje }}</li>
+        {% endfor %}
+    </ol>
+
+{% else %}
+
+    <p>La batalla todavía no ha comenzado.</p>
+
+{% endif %}
+
+{% if battle.is_over() %}
+
+    <h2>¡Fin de la batalla!</h2>
+
+    {% if battle.winner == 0 %}
+        <p>¡Enhorabuena, {{ trainer }}! Has ganado la batalla.</p>
+    {% else %}
+        <p>La CPU ha ganado la batalla.</p>
+    {% endif %}
+
+{% endif %}
 
 <a href="{{ url_for('battle.listado_pokemons') }}">
     Volver a la Pokédex

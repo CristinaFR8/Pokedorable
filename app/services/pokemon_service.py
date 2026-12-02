@@ -165,6 +165,7 @@ def traducir_ataques(ataques):
 
     for ataque in ataques:
         ataque_traducido = {
+            "nombre_original": ataque.name,
             "nombre": TRADUCCION_ATAQUES.get(
                 ataque.name,
                 ataque.name.replace("-", " ").title()

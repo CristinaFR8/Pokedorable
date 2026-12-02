@@ -1,3 +1,6 @@
+from app.models.movimiento import Move
+
+
 class Pokemon:
     def __init__(self, id, name, height, weight, stats, sprites, types, moves):
         self.id = id
@@ -31,3 +34,39 @@ class Pokemon:
                 return stat["value"]
 
         return 0
+
+    def to_dict(self):
+        moves = []
+
+        for move in self.moves:
+            moves.append(move.to_dict())
+
+        return {
+            "id": self.id,
+            "name": self.name,
+            "height": self.height,
+            "weight": self.weight,
+            "stats": self.stats,
+            "sprites": self.sprites,
+            "types": self.types,
+            "moves": moves,
+            "max_hp": self.max_hp()
+        }
+
+    @staticmethod
+    def from_dict(data):
+        moves = []
+
+        for move in data["moves"]:
+            moves.append(Move.from_dict(move))
+
+        return Pokemon(
+            data["id"],
+            data["name"],
+            data["height"],
+            data["weight"],
+            data["stats"],
+            data["sprites"],
+            data["types"],
+            moves
+        )

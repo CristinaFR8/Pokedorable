@@ -2,6 +2,8 @@ from datetime import datetime
 
 from flask import Blueprint, render_template, request, redirect, url_for, session
 
+from app.models.battle import Battle, InvalidMove, BattleOver
+from app.models.pokemon import Pokemon
 from app.routes.decorators import require_entrenador
 from app.services.pokemon_service import (
     obtener_pokemon_por_id,
@@ -34,8 +36,7 @@ def listado_pokemons():
             error = "Ese Pokémon no existe en la Pokédex."
         else:
             session["pokemon"] = pokemon.id
-            session.pop("pokemon_rival", None)
-            session.pop("ataques", None)
+            session.pop("battle", None)
 
             return redirect(url_for("battle.batalla"))
 
@@ -67,7 +68,7 @@ def listado_pokemons():
     )
 
 
-@battle_bp.route("/battle")
+@battle_bp.route("/battle", methods=["GET", "POST"])
 @require_entrenador
 def batalla():
     pokemon_id = session.get("pokemon")
@@ -76,23 +77,56 @@ def batalla():
     if pokemon is None:
         return redirect(url_for("battle.listado_pokemons"))
 
-    rival_id = session.get("pokemon_rival")
-    rival = obtener_pokemon_por_id(rival_id)
-
-    if rival is None or rival.id == pokemon.id:
+    # Crear una batalla si no existe en la sesión
+    if session.get("battle") is None:
         rival = obtener_pokemon_rival(pokemon.id)
 
         if rival is None:
             return redirect(url_for("battle.listado_pokemons"))
 
-        session["pokemon_rival"] = rival.id
+        # Crear copias para no modificar los Pokémon originales
+        pokemon = Pokemon.from_dict(pokemon.to_dict())
+        rival = Pokemon.from_dict(rival.to_dict())
 
-    ataques_traducidos = session.get("ataques")
+        # Seleccionar cuatro movimientos para cada Pokémon
+        pokemon.moves = obtener_ataques_aleatorios(pokemon)
+        rival.moves = obtener_ataques_aleatorios(rival)
 
-    if not ataques_traducidos:
-        ataques = obtener_ataques_aleatorios(pokemon)
-        ataques_traducidos = traducir_ataques(ataques)
-        session["ataques"] = ataques_traducidos
+        # Crear y guardar la batalla
+        battle = Battle(session.get("trainer"), pokemon, rival)
+
+        session["battle"] = battle.to_dict()
+
+    else:
+        # Recuperar la batalla guardada
+        battle = Battle.from_dict(session["battle"])
+
+    error = None
+
+    # Ejecutar el ataque seleccionado por el entrenador
+    if request.method == "POST":
+        move_name = request.form.get("move", "")
+
+        try:
+            battle.attack(move_name)
+
+            # Guardar el estado actualizado de la batalla
+            session["battle"] = battle.to_dict()
+
+            # Evitar que se repita el ataque al recargar
+            return redirect(url_for("battle.batalla"))
+
+        except InvalidMove as e:
+            error = str(e)
+
+        except BattleOver as e:
+            error = str(e)
+
+    # Obtener los participantes de la batalla
+    pokemon = battle.participants[0]["pokemon"]
+    rival = battle.participants[1]["pokemon"]
+
+    ataques_traducidos = traducir_ataques(pokemon.moves)
 
     return render_template(
         "batalla.html",
@@ -103,7 +137,9 @@ def batalla():
         rival=rival,
         pokemon_rival=rival,
         ataques_traducidos=ataques_traducidos,
-        trainer=session.get("trainer")
+        trainer=session.get("trainer"),
+        battle=battle,
+        error=error
     )
 
 

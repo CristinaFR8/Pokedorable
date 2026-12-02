@@ -1,5 +1,7 @@
 import random
 
+from app.models.pokemon import Pokemon
+
 
 class InvalidMove(Exception):
     pass
@@ -51,7 +53,6 @@ class Battle:
             return True
         else:
             return False
-        
 
     def calculate_damage(self, defender, hit) -> int:
         if not hit:
@@ -65,7 +66,6 @@ class Battle:
 
         return damage
 
-    
     def register_turn(self, attacker, move) -> None:
         if attacker == 0:
             defender = 1
@@ -93,7 +93,6 @@ class Battle:
 
         if remaining_hp == 0:
             self.winner = attacker
-
 
     def attack(self, move_name: str) -> None:
         if self.is_over():
@@ -134,4 +133,31 @@ class Battle:
 
         return messages
 
+    def to_dict(self):
+        participants = []
 
+        for participant in self.participants:
+            participants.append({
+                "trainer": participant["trainer"],
+                "pokemon": participant["pokemon"].to_dict()
+            })
+
+        return {
+            "participants": participants,
+            "turns": self.turns,
+            "winner": self.winner
+        }
+
+    @staticmethod
+    def from_dict(data):
+        trainer = data["participants"][0]["trainer"]
+
+        pokemon = Pokemon.from_dict(data["participants"][0]["pokemon"])
+        rival = Pokemon.from_dict(data["participants"][1]["pokemon"])
+
+        battle = Battle(trainer, pokemon, rival)
+
+        battle.turns = data["turns"]
+        battle.winner = data["winner"]
+
+        return battle
