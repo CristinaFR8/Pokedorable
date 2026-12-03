@@ -54,7 +54,44 @@ class Battle:
         else:
             return False
 
-    def calculate_damage(self, defender, hit) -> int:
+    def check_critical(self) -> bool:
+        number = random.randint(1, 100)
+
+        if number <= 10:
+            return True
+        else:
+            return False
+
+    def check_effectiveness(self, move, defender) -> bool:
+        advantages = {
+            "fire": ["grass", "ice", "bug", "steel"],
+            "water": ["fire", "ground", "rock"],
+            "grass": ["water", "ground", "rock"],
+            "electric": ["water", "flying"],
+            "ice": ["grass", "ground", "flying", "dragon"],
+            "fighting": ["normal", "ice", "rock", "dark", "steel"],
+            "poison": ["grass", "fairy"],
+            "ground": ["fire", "electric", "poison", "rock", "steel"],
+            "flying": ["grass", "fighting", "bug"],
+            "psychic": ["fighting", "poison"],
+            "bug": ["grass", "psychic", "dark"],
+            "rock": ["fire", "ice", "flying", "bug"],
+            "ghost": ["psychic", "ghost"],
+            "dragon": ["dragon"],
+            "dark": ["psychic", "ghost"],
+            "steel": ["ice", "rock", "fairy"],
+            "fairy": ["fighting", "dragon", "dark"]
+        }
+
+        pokemon = self.participants[defender]["pokemon"]
+
+        for pokemon_type in pokemon.types:
+            if pokemon_type in advantages.get(move.type, []):
+                return True
+
+        return False
+
+    def calculate_damage(self, defender, hit, critical, effective) -> int:
         if not hit:
             return 0
 
@@ -63,6 +100,12 @@ class Battle:
 
         percentage = random.randint(15, 30)
         damage = int(max_hp * percentage / 100)
+
+        if critical:
+            damage = int(damage * 1.5)
+
+        if effective:
+            damage = int(damage * 1.5)
 
         return damage
 
@@ -73,7 +116,16 @@ class Battle:
             defender = 0
 
         hit = self.check_hit(move)
-        damage = self.calculate_damage(defender, hit)
+        critical = False
+        effective = False
+
+        if hit:
+            critical = self.check_critical()
+            effective = self.check_effectiveness(move, defender)
+
+        damage = self.calculate_damage(
+            defender, hit, critical, effective
+        )
 
         remaining_hp = self.current_hp(defender) - damage
 
@@ -86,7 +138,9 @@ class Battle:
             "move": move.name,
             "hit": hit,
             "damage": damage,
-            "remaining_hp": remaining_hp
+            "remaining_hp": remaining_hp,
+            "critical": critical,
+            "effective": effective
         }
 
         self.turns.append(turn)
@@ -126,6 +180,13 @@ class Battle:
 
             if turn["hit"]:
                 message = f"{pokemon.name} ha utilizado {turn['move']} y ha causado {turn['damage']} PS de daño."
+
+                if turn.get("critical", False):
+                    message += " ¡Golpe crítico!"
+
+                if turn.get("effective", False):
+                    message += " ¡Es supereficaz!"
+
             else:
                 message = f"{pokemon.name} ha utilizado {turn['move']}, pero ha fallado."
 

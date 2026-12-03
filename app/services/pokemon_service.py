@@ -247,12 +247,12 @@ def obtener_datos_detalle_pokemon(id):
     )
 
 
-def obtener_pokemon_rival(id_pokemon):
+def obtener_pokemon_rival(id_pokemon, id_rival_anterior=None):
     pokemons = obtener_todos_pokemons()
     posibles_rivales = []
 
     for pokemon in pokemons:
-        if pokemon.id != id_pokemon:
+        if pokemon.id != id_pokemon and pokemon.id != id_rival_anterior:
             posibles_rivales.append(pokemon)
 
     if not posibles_rivales:
@@ -263,3 +263,24 @@ def obtener_pokemon_rival(id_pokemon):
 
 def obtener_ataques_aleatorios(pokemon):
     return random.sample(pokemon.moves, 4)
+
+
+def obtener_historial_batalla(battle):
+    historial = []
+
+    for mensaje in battle.log():
+        for nombre_original, nombre_traducido in TRADUCCION_ATAQUES.items():
+            mensaje = mensaje.replace(
+                f" ha utilizado {nombre_original} ",
+                f" ha utilizado {nombre_traducido} "
+            )
+
+            mensaje = mensaje.replace(
+                f" ha utilizado {nombre_original},",
+                f" ha utilizado {nombre_traducido},"
+            )
+
+        mensaje = mensaje[0].upper() + mensaje[1:]
+        historial.append(mensaje)
+
+    return historial

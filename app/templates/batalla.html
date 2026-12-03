@@ -1,12 +1,16 @@
 {% extends "base.html" %}
 
 {% block titulo %}
-¡Preparados para el combate!
+Batalla Pokémon
 {% endblock %}
 
 {% block contenido %}
 
-<h1>¡Preparados para el combate!</h1>
+{% if battle.is_over() %}
+    <h1>¡Batalla finalizada!</h1>
+{% else %}
+    <h1>¡Preparados para el combate!</h1>
+{% endif %}
 
 <p>Entrenador: <strong>{{ trainer }}</strong></p>
 
@@ -38,10 +42,14 @@
 
 </div>
 
-<p>
-    ¡{{ pokemon_elegido.name|capitalize }} de {{ trainer }}
-    se enfrenta a {{ pokemon_rival.name|capitalize }}!
-</p>
+{% if not battle.is_over() %}
+
+    <p>
+        ¡{{ pokemon_elegido.name|capitalize }} de {{ trainer }}
+        se enfrenta a {{ pokemon_rival.name|capitalize }}!
+    </p>
+
+{% endif %}
 
 {% if error %}
     <p class="error">{{ error }}</p>
@@ -87,16 +95,19 @@
             {% endif %}
         </span>
 
-        <form method="POST" action="{{ url_for('battle.batalla') }}">
+        {% if not battle.is_over() %}
 
-            <button type="submit"
-                    name="move"
-                    value="{{ ataque.nombre_original }}"
-                    {% if battle.is_over() %}disabled{% endif %}>
-                Atacar
-            </button>
+            <form method="POST" action="{{ url_for('battle.batalla') }}">
 
-        </form>
+                <button type="submit"
+                        name="move"
+                        value="{{ ataque.nombre_original }}">
+                    Atacar
+                </button>
+
+            </form>
+
+        {% endif %}
 
     </div>
 
@@ -106,10 +117,10 @@
 
 <h2>Historial de la batalla</h2>
 
-{% if battle.turns %}
+{% if historial %}
 
     <ol>
-        {% for mensaje in battle.log() %}
+        {% for mensaje in historial %}
             <li>{{ mensaje }}</li>
         {% endfor %}
     </ol>
@@ -129,6 +140,10 @@
     {% else %}
         <p>La CPU ha ganado la batalla.</p>
     {% endif %}
+
+    <form method="POST" action="{{ url_for('battle.nueva_batalla') }}">
+        <button type="submit">Nueva batalla</button>
+    </form>
 
 {% endif %}
 
