@@ -70,6 +70,7 @@ Pokedorable/
 │           └── masterball.png
 ├── data/
 │   └── pokemons-cute.json
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
@@ -81,20 +82,22 @@ El entorno virtual (`venv/`) y los archivos temporales de sesión no se incluyen
 El proyecto separa las responsabilidades para que las rutas no tengan que leer directamente el JSON ni concentrar toda la lógica:
 
 - **Presentación — `app/routes/` y `app/templates/`:** las rutas reciben las peticiones, llaman a los servicios, gestionan la sesión y seleccionan la plantilla que se devuelve. Las plantillas Jinja muestran los datos.
-- **Negocio — `app/services/pokemon_service.py`:** busca Pokémon, aplica los filtros por nombre y tipo, selecciona rivales y ataques aleatorios y prepara las traducciones necesarias para las vistas.
+- **Negocio — `app/services/pokemon_service.py`:** busca Pokémon, aplica los filtros por nombre y tipo, selecciona rivales y ataques aleatorios, prepara las traducciones necesarias para las vistas y se encarga de crear las batallas.
 - **Persistencia — `app/repositories/pokemon_repository.py`:** lee el fichero JSON y construye los objetos `Pokemon`. El acceso al fichero queda aislado en el repositorio.
-- **Dominio — `app/models/`:** contiene los modelos que representan los Pokémon, sus movimientos y las batallas. `Pokemon` incluye métodos para calcular su clasificación de peso, el total de estadísticas y los puntos de salud máximos. `Battle` contiene la lógica del combate.
+- **Dominio — `app/models/`:** contiene los modelos que representan los Pokémon, sus movimientos y las batallas. `Pokemon` incluye métodos para calcular su clasificación de peso, el total de estadísticas y los puntos de salud máximos. `Move` representa cada movimiento y `Battle` contiene la lógica del combate.
 - **Formularios — `app/forms/`:** `EntrenadorForm` define el formulario de entrada mediante Flask-WTF, con validadores y protección CSRF integrada en el formulario.
 
 El flujo habitual es **ruta → servicio → repositorio → modelo**. Los datos obtenidos regresan a través de las capas hasta llegar a la ruta, que selecciona la plantilla correspondiente.
 
-En la batalla, la ruta utiliza el modelo `Battle` para ejecutar los ataques y consultar el estado del combate. De esta forma, las reglas de la batalla no se implementan directamente en las rutas ni en las plantillas.
+En la batalla, la ruta llama a la función `crear_batalla()` del servicio para preparar los participantes y crear el objeto `Battle`. Después utiliza los métodos del modelo para ejecutar los ataques y consultar el estado del combate.
+
+De esta forma, la preparación de la batalla se realiza en el servicio y las reglas del combate se mantienen en el modelo, evitando concentrar esta lógica en las rutas o en las plantillas.
 
 El repositorio no renderiza plantillas y el servicio no depende de Flask ni gestiona peticiones HTTP. Si en el futuro cambiase el formato de los datos, el punto principal que habría que adaptar sería el repositorio.
 
-El JSON se carga una vez cuando se importa el repositorio. Los ataques del JSON se convierten en objetos y se guardan en cada Pokémon.
+El JSON se carga una vez cuando se importa el repositorio. Los ataques del JSON se convierten en objetos `Move` y se guardan en cada Pokémon.
 
-Para iniciar una batalla se crean copias de los Pokémon seleccionados, evitando modificar los objetos originales del repositorio al asignarles los cuatro ataques aleatorios.
+Para iniciar una batalla, el servicio crea copias de los Pokémon seleccionados, evitando modificar los objetos originales del repositorio al asignarles los cuatro ataques aleatorios.
 
 Solo `app/` contiene `__init__.py`; las subcarpetas se importan como paquetes de espacio de nombres de Python 3. La ruta del archivo JSON se calcula a partir de la ubicación del propio módulo, por lo que no depende del directorio actual de la terminal.
 
@@ -188,9 +191,11 @@ Si no existe ese identificador, la ruta devuelve una respuesta 404. Se necesita 
 
 ### Batalla — `/battle`
 
-Recupera de la sesión el Pokémon seleccionado. Si todavía no existe una batalla, se elige un rival aleatorio distinto del Pokémon del entrenador y se seleccionan cuatro ataques aleatorios para cada participante.
+Recupera de la sesión el Pokémon seleccionado. Si todavía no existe una batalla, la ruta llama a la función `crear_batalla()` del servicio.
 
-Se crea un objeto `Battle` y se guarda su representación como diccionario en la sesión.
+Esta función selecciona un rival aleatorio distinto del Pokémon del entrenador, crea copias de ambos Pokémon y asigna cuatro ataques aleatorios a cada participante.
+
+El servicio devuelve un objeto `Battle` y la ruta guarda su representación como diccionario en la sesión.
 
 La pantalla muestra los dos Pokémon, sus nombres, imágenes, puntos de salud, los cuatro ataques del entrenador y el historial de la batalla.
 
@@ -206,7 +211,7 @@ Cuando uno de los Pokémon llega a cero puntos de salud, se muestra el resultado
 
 Esta ruta recibe una petición POST y comprueba que la batalla anterior haya terminado.
 
-Se conserva el identificador del rival anterior y se elimina la batalla de la sesión. Al volver a `/battle`, se crea una nueva batalla con el mismo Pokémon del entrenador y un rival distinto del anterior.
+Se conserva el identificador del rival anterior y se elimina la batalla de la sesión. Al volver a `/battle`, el servicio crea una nueva batalla con el mismo Pokémon del entrenador y un rival distinto del anterior.
 
 Los puntos de salud se recuperan, el historial comienza vacío y se seleccionan de nuevo los cuatro ataques de cada participante.
 
@@ -228,6 +233,8 @@ Se utiliza Flask-Session con almacenamiento en archivos (`SESSION_TYPE = "filesy
 La clase `Battle` dispone de los métodos `to_dict()` y `from_dict()` para convertir el objeto en un diccionario y reconstruirlo cuando se recibe una nueva petición.
 
 De esta forma, se guardan datos serializables en la sesión en lugar de guardar directamente los objetos del modelo.
+
+Las rutas del Blueprint de batalla están protegidas mediante el decorador `require_entrenador`, que comprueba que exista un entrenador en la sesión.
 
 Los filtros no se guardan en la sesión: se envían por parámetros de URL y pueden modificarse desde la propia dirección.
 
@@ -253,7 +260,7 @@ Cada turno contiene los siguientes datos:
 | `attacker` | Índice del participante que realiza el ataque. |
 | `move` | Nombre del movimiento utilizado. |
 | `hit` | Indica si el ataque ha acertado. |
-| `damage` | Cantidad de daño causado. |
+| `damage` | Cantidad de daño calculada para el ataque. |
 | `remaining_hp` | Puntos de salud restantes del defensor. |
 | `critical` | Indica si se ha producido un golpe crítico. |
 | `effective` | Indica si el ataque tiene ventaja de tipo. |
@@ -277,7 +284,7 @@ El entrenador siempre ataca primero. Si el rival sigue teniendo puntos de salud 
 
 Para determinar si un ataque acierta, se utiliza la precisión del movimiento. Se genera un número aleatorio entre 1 y 100 y se compara con su precisión. Si la precisión es `None`, el movimiento siempre acierta.
 
-Cuando un ataque acierta, el daño básico se calcula utilizando un porcentaje aleatorio entre el 15 % y el 30 % de los puntos de salud máximos del defensor.
+Cuando un ataque acierta, el daño básico se calcula utilizando un porcentaje aleatorio entre el 15 % y el 30 % de los puntos de salud máximos del defensor. El resultado se convierte en un número entero.
 
 Si el ataque falla, el daño es cero.
 
@@ -307,15 +314,15 @@ Por ejemplo:
 
 Si el tipo del movimiento tiene ventaja frente a alguno de los tipos del defensor, el daño se multiplica por 1,5 y se registra mediante la clave `effective`.
 
-Esta mecánica se ha elegido para que el entrenador pueda tener en cuenta los tipos de los movimientos y del rival al decidir qué ataque utilizar.
+Esta mecánica se ha elegido para que el daño no dependa únicamente del azar, sino también de la relación entre el tipo del movimiento y los tipos del Pokémon defensor.
 
-Si un ataque es crítico y supereficaz al mismo tiempo, se aplican ambos multiplicadores.
+Si un ataque es crítico y supereficaz al mismo tiempo, se aplican ambos multiplicadores. El daño se convierte en un número entero después de aplicar cada multiplicador.
 
 Para simplificar el combate, no se han implementado resistencias, inmunidades ni multiplicadores adicionales cuando el defensor tiene dos tipos.
 
 Tampoco se utiliza la potencia del movimiento para calcular el daño. Se ha mantenido el cálculo básico propuesto en el enunciado y todos los movimientos se tratan como ataques normales, incluidos los movimientos de estado. La potencia se muestra únicamente como información del movimiento.
 
-El objetivo no es reproducir todas las reglas de los juegos originales, sino implementar un sistema de combate sencillo que combine el azar y la elección de movimientos.
+El objetivo no es reproducir todas las reglas de los juegos originales, sino implementar un sistema de combate sencillo que combine el azar y las características de los movimientos.
 
 ### Historial de batalla
 
@@ -325,7 +332,7 @@ El método `log()` genera mensajes en lenguaje natural indicando el Pokémon ata
 
 También informa cuando se produce un golpe crítico o un ataque supereficaz.
 
-El servicio prepara las traducciones de los movimientos para mostrar el historial en castellano, mientras que los nombres originales se mantienen en el modelo.
+El servicio prepara las traducciones de los movimientos mediante la función `obtener_historial_batalla()` para mostrar el historial en castellano, mientras que los nombres originales se mantienen en el modelo.
 
 ### Control de excepciones
 
@@ -334,7 +341,7 @@ Se han creado dos excepciones personalizadas:
 - `InvalidMove`: se lanza cuando el movimiento recibido no pertenece a los cuatro ataques del Pokémon del entrenador.
 - `BattleOver`: se lanza cuando se intenta realizar un ataque después de que la batalla haya terminado.
 
-La ruta captura estas excepciones y muestra un mensaje al usuario sin modificar el estado de la batalla.
+La ruta captura estas excepciones y muestra un mensaje al usuario sin modificar el estado de la batalla existente.
 
 ### Comprobaciones realizadas
 
@@ -353,7 +360,7 @@ Durante el desarrollo se han realizado pruebas manuales para comprobar:
 
 ## Datos y plantillas
 
-Los datos están en `data/pokemons-cute.json`. El repositorio lo lee una vez al importarse y crea los objetos del modelo a partir de sus campos.
+Los datos están en `data/pokemons-cute.json`. El repositorio lo lee una vez al importarse y crea objetos `Pokemon` y `Move` a partir de sus campos.
 
 Las plantillas utilizan herencia Jinja: `base.html` contiene la estructura compartida, la navegación y el pie de página; las demás plantillas rellenan sus bloques.
 

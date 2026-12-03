@@ -1,5 +1,7 @@
 import random
 
+from app.models.battle import Battle
+from app.models.pokemon import Pokemon
 from app.repositories.pokemon_repository import obtener_pokemons
 
 
@@ -263,6 +265,21 @@ def obtener_pokemon_rival(id_pokemon, id_rival_anterior=None):
 
 def obtener_ataques_aleatorios(pokemon):
     return random.sample(pokemon.moves, 4)
+
+
+def crear_batalla(trainer, pokemon, id_rival_anterior=None):
+    rival = obtener_pokemon_rival(pokemon.id, id_rival_anterior)
+
+    if rival is None:
+        return None
+
+    pokemon = Pokemon.from_dict(pokemon.to_dict())
+    rival = Pokemon.from_dict(rival.to_dict())
+
+    pokemon.moves = obtener_ataques_aleatorios(pokemon)
+    rival.moves = obtener_ataques_aleatorios(rival)
+
+    return Battle(trainer, pokemon, rival)
 
 
 def obtener_historial_batalla(battle):

@@ -3,17 +3,15 @@ from datetime import datetime
 from flask import Blueprint, render_template, request, redirect, url_for, session
 
 from app.models.battle import Battle, InvalidMove, BattleOver
-from app.models.pokemon import Pokemon
 from app.routes.decorators import require_entrenador
 from app.services.pokemon_service import (
     obtener_pokemon_por_id,
     obtener_pokemon_por_nombre,
-    obtener_pokemon_rival,
-    obtener_ataques_aleatorios,
     traducir_ataques,
     obtener_datos_pokedex,
     obtener_datos_detalle_pokemon,
-    obtener_historial_batalla
+    obtener_historial_batalla,
+    crear_batalla
 )
 
 
@@ -80,18 +78,15 @@ def batalla():
 
     if session.get("battle") is None:
         id_rival_anterior = session.pop("rival_anterior", None)
-        rival = obtener_pokemon_rival(pokemon.id, id_rival_anterior)
 
-        if rival is None:
+        battle = crear_batalla(
+            session.get("trainer"),
+            pokemon,
+            id_rival_anterior
+        )
+
+        if battle is None:
             return redirect(url_for("battle.listado_pokemons"))
-
-        pokemon = Pokemon.from_dict(pokemon.to_dict())
-        rival = Pokemon.from_dict(rival.to_dict())
-
-        pokemon.moves = obtener_ataques_aleatorios(pokemon)
-        rival.moves = obtener_ataques_aleatorios(rival)
-
-        battle = Battle(session.get("trainer"), pokemon, rival)
 
         session["battle"] = battle.to_dict()
 
