@@ -166,6 +166,14 @@ def traducir_ataques(ataques):
     ataques_traducidos = []
 
     for ataque in ataques:
+        efecto = None
+        aumento = Battle.MOVE_EFFECTS.get(ataque.name, 0)
+
+        if aumento == 1:
+            efecto = "Aumenta el ataque un nivel."
+        elif aumento > 1:
+            efecto = f"Aumenta el ataque {aumento} niveles."
+
         ataque_traducido = {
             "nombre_original": ataque.name,
             "nombre": TRADUCCION_ATAQUES.get(
@@ -177,7 +185,8 @@ def traducir_ataques(ataques):
                 ataque.type.title()
             ),
             "precision": ataque.accuracy,
-            "potencia": ataque.power
+            "potencia": ataque.power,
+            "efecto": efecto
         }
 
         ataques_traducidos.append(ataque_traducido)
@@ -263,8 +272,27 @@ def obtener_pokemon_rival(id_pokemon, id_rival_anterior=None):
     return random.choice(posibles_rivales)
 
 
-def obtener_ataques_aleatorios(pokemon):
-    return random.sample(pokemon.moves, 4)
+def obtener_ataques_aleatorios(battle, attacker, defender):
+    pokemon = battle.participants[attacker]["pokemon"]
+
+    ataques = random.sample(pokemon.moves, 4)
+
+    ataques_validos = []
+
+    for ataque in pokemon.moves:
+        if battle.can_damage(ataque, defender):
+            ataques_validos.append(ataque)
+
+    if not ataques_validos:
+        raise ValueError("El Pokémon no tiene movimientos ofensivos válidos.")
+
+    for ataque in ataques:
+        if battle.can_damage(ataque, defender):
+            return ataques
+
+    ataques[random.randrange(4)] = random.choice(ataques_validos)
+
+    return ataques
 
 
 def crear_batalla(trainer, pokemon, id_rival_anterior=None):
@@ -276,10 +304,12 @@ def crear_batalla(trainer, pokemon, id_rival_anterior=None):
     pokemon = Pokemon.from_dict(pokemon.to_dict())
     rival = Pokemon.from_dict(rival.to_dict())
 
-    pokemon.moves = obtener_ataques_aleatorios(pokemon)
-    rival.moves = obtener_ataques_aleatorios(rival)
+    battle = Battle(trainer, pokemon, rival)
 
-    return Battle(trainer, pokemon, rival)
+    pokemon.moves = obtener_ataques_aleatorios(battle, 0, 1)
+    rival.moves = obtener_ataques_aleatorios(battle, 1, 0)
+
+    return battle
 
 
 def obtener_historial_batalla(battle):
@@ -295,6 +325,11 @@ def obtener_historial_batalla(battle):
             mensaje = mensaje.replace(
                 f" ha utilizado {nombre_original},",
                 f" ha utilizado {nombre_traducido},"
+            )
+
+            mensaje = mensaje.replace(
+                f" ha utilizado {nombre_original}.",
+                f" ha utilizado {nombre_traducido}."
             )
 
         mensaje = mensaje[0].upper() + mensaje[1:]

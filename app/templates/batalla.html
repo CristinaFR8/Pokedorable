@@ -55,7 +55,7 @@ Batalla Pokémon
     <p class="error">{{ error }}</p>
 {% endif %}
 
-<h2>Sus cuatro ataques</h2>
+<h2>Sus cuatro movimientos</h2>
 
 <div class="lista-ataques">
 
@@ -79,21 +79,30 @@ Batalla Pokémon
             <strong>Precisión:</strong>
 
             {% if ataque.precision is not none %}
-                {{ ataque.precision }}
+                {{ ataque.precision }}%
             {% else %}
-                No disponible
+                Siempre acierta
             {% endif %}
         </span>
 
         <span>
             <strong>Potencia:</strong>
 
-            {% if ataque.potencia is not none %}
+            {% if ataque.potencia %}
                 {{ ataque.potencia }}
             {% else %}
-                No disponible
+                Sin daño
             {% endif %}
         </span>
+
+        {% if ataque.efecto %}
+
+            <span>
+                <strong>Efecto:</strong>
+                {{ ataque.efecto }}
+            </span>
+
+        {% endif %}
 
         {% if not battle.is_over() %}
 
@@ -102,7 +111,7 @@ Batalla Pokémon
                 <button type="submit"
                         name="move"
                         value="{{ ataque.nombre_original }}">
-                    Atacar
+                    Usar movimiento
                 </button>
 
             </form>
