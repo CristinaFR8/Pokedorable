@@ -20,16 +20,14 @@ body {
     display: flex;
     flex-direction: column;
 
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 22px;
     line-height: 1.25;
     color: var(--tinta);
 
-    background: linear-gradient(
-        #5eb8ff 0 25%,
-        #8fd0ff 25% 55%,
-        #c9ebff 55%
-    );
+    background: linear-gradient(#5eb8ff 0 25%,
+            #8fd0ff 25% 55%,
+            #c9ebff 55%);
 }
 
 main {
@@ -53,8 +51,9 @@ a:focus-visible {
 .cabecera {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 30px;
+    gap: 14px 30px;
     padding: 18px 50px;
 
     background-color: var(--azul);
@@ -64,14 +63,14 @@ a:focus-visible {
 .logo {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 
     color: var(--papel);
     font-family: "Press Start 2P", monospace;
-    font-size: 26px;
+    font-size: 18px;
     font-weight: normal;
     text-decoration: none;
-    text-shadow: 3px 3px 0 var(--tinta);
+    text-shadow: 2px 2px 0 var(--tinta);
 }
 
 .logo-text {
@@ -92,7 +91,7 @@ a:focus-visible {
 
 .logo-subtitulo {
     color: var(--papel);
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 18px;
     letter-spacing: 2px;
     text-shadow: 2px 2px 0 var(--tinta);
@@ -113,24 +112,71 @@ a:focus-visible {
 
 .navegacion {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     gap: 14px;
-    margin-left: auto;
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .enlace-nav {
     padding: 15px 24px;
+    white-space: nowrap;
+    flex-shrink: 0;
 
     color: var(--tinta);
     background-color: var(--mantequilla);
     border: 3px solid var(--tinta);
     box-shadow: 3px 3px 0 var(--tinta);
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 17px;
     text-decoration: none;
     transition: 0.15s;
+}
+
+@media (max-width: 1500px) {
+    .cabecera {
+        justify-content: space-around;
+        padding: 14px 15px;
+    }
+
+    .navegacion {
+        gap: 10px;
+    }
+
+    .enlace-nav {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecera {
+        padding: 12px 8px;
+    }
+
+    .navegacion {
+        gap: 5px;
+    }
+
+    .enlace-nav {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 8px 5px;
+        font-family: monospace;
+        font-size: clamp(9px, 2.5vw, 12px);
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+.navegacion>form {
+    display: flex;
+    min-width: 0;
+    margin: 0;
 }
 
 .enlace-nav:hover {
@@ -165,7 +211,7 @@ a:focus-visible {
 .panel-inicio h1 {
     margin: 0 0 14px;
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: clamp(22px, 4vw, 34px);
     line-height: 1.5;
     text-shadow: 3px 3px 0 var(--acento);
@@ -249,7 +295,7 @@ a:focus-visible {
 }
 
 .panel-batalla label {
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 15px;
     line-height: 1.8;
 }
@@ -266,7 +312,7 @@ a:focus-visible {
     border: 3px solid var(--tinta);
     box-shadow: inset 3px 3px 0 #dceaf5;
 
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 25px;
 }
 
@@ -296,7 +342,7 @@ a:focus-visible {
     border: var(--pixel) solid var(--tinta);
     box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 12px;
     text-align: center;
     text-decoration: none;
@@ -349,13 +395,13 @@ a:focus-visible {
     border: var(--pixel) solid var(--tinta);
     box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: clamp(16px, 3vw, 26px);
     line-height: 1.5;
     text-shadow: 3px 3px 0 var(--acento);
 }
 
-main:has(.pokedex) > p {
+main:has(.pokedex)>p {
     width: fit-content;
     max-width: calc(100% - 30px);
     margin: 0 auto 24px;
@@ -366,7 +412,7 @@ main:has(.pokedex) > p {
     box-shadow: 3px 3px 0 var(--tinta);
 }
 
-main:has(.pokedex) > form {
+main:has(.pokedex)>form {
     width: min(1000px, calc(100% - 40px));
     margin: 0 auto 22px;
     padding: 20px;
@@ -376,14 +422,14 @@ main:has(.pokedex) > form {
     box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
 }
 
-main:has(.pokedex) > form:first-of-type {
+main:has(.pokedex)>form:first-of-type {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     align-items: center;
     gap: 12px 16px;
 }
 
-main:has(.pokedex) > form:nth-of-type(2) {
+main:has(.pokedex)>form:nth-of-type(2) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -391,12 +437,12 @@ main:has(.pokedex) > form:nth-of-type(2) {
     max-width: 700px;
 }
 
-main:has(.pokedex) > form label {
+main:has(.pokedex)>form label {
     font-size: 21px;
 }
 
-main:has(.pokedex) > form input[type="text"],
-main:has(.pokedex) > form select {
+main:has(.pokedex)>form input[type="text"],
+main:has(.pokedex)>form select {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -406,25 +452,26 @@ main:has(.pokedex) > form select {
     background-color: white;
     border: 3px solid var(--tinta);
 
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 22px;
 }
 
-main:has(.pokedex) > form:first-of-type label:nth-of-type(2) {
+main:has(.pokedex)>form:first-of-type label:nth-of-type(2) {
     grid-column: 1;
 }
 
-main:has(.pokedex) > form:first-of-type select {
+main:has(.pokedex)>form:first-of-type select {
     grid-column: 2;
 }
 
-main:has(.pokedex) > form:first-of-type button {
+main:has(.pokedex)>form:first-of-type button {
     grid-column: 1 / -1;
-    justify-self: center;
+    justify-self: end;
+    font-size: 18px;
     min-width: 180px;
 }
 
-main:has(.pokedex) > form:first-of-type .filtro-estadisticas {
+main:has(.pokedex)>form:first-of-type .filtro-estadisticas {
     grid-column: 2;
     display: flex;
     align-items: center;
@@ -433,14 +480,14 @@ main:has(.pokedex) > form:first-of-type .filtro-estadisticas {
     min-width: 0;
 }
 
-main:has(.pokedex) > form:first-of-type .filtro-estadisticas select {
+main:has(.pokedex)>form:first-of-type .filtro-estadisticas select {
     flex: 1;
     min-width: 0;
     width: auto;
     grid-column: auto;
 }
 
-main:has(.pokedex) > form:first-of-type .filtro-estadisticas input {
+main:has(.pokedex)>form:first-of-type .filtro-estadisticas input {
     width: 110px;
     min-width: 0;
     min-height: 44px;
@@ -450,24 +497,24 @@ main:has(.pokedex) > form:first-of-type .filtro-estadisticas input {
     background-color: white;
     border: 3px solid var(--tinta);
 
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 22px;
     grid-column: auto;
 }
 
-main:has(.pokedex) > form:nth-of-type(2) label {
+main:has(.pokedex)>form:nth-of-type(2) label {
     grid-column: 1 / -1;
 }
 
-main:has(.pokedex) > form:nth-of-type(2) input {
+main:has(.pokedex)>form:nth-of-type(2) input {
     grid-column: 1;
 }
 
-main:has(.pokedex) > form:nth-of-type(2) button {
+main:has(.pokedex)>form:nth-of-type(2) button {
     grid-column: 2;
 }
 
-main:has(.pokedex) > form .error {
+main:has(.pokedex)>form .error {
     grid-column: 1 / -1;
 }
 
@@ -506,7 +553,7 @@ main:has(.pokedex) > form .error {
     margin: 0;
 
     text-align: left;
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 16px;
 }
 
@@ -545,7 +592,7 @@ main:has(.pokedex) > form .error {
     border: 3px solid var(--tinta);
     border-radius: 10px;
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 11px;
     text-align: center;
 }
@@ -555,24 +602,77 @@ main:has(.pokedex) > form .error {
     font-size: 12px;
 }
 
-.tipo-normal { background-color: #e3dccb; }
-.tipo-fuego { background-color: #ff9d6e; }
-.tipo-agua { background-color: #7cc4ff; }
-.tipo-eléctrico { background-color: #ffe066; }
-.tipo-planta { background-color: #8fe38a; }
-.tipo-hielo { background-color: #a8ecf0; }
-.tipo-lucha { background-color: #ff8a80; }
-.tipo-veneno { background-color: #cf9bff; }
-.tipo-tierra { background-color: #e8c58a; }
-.tipo-volador { background-color: #b8c4ff; }
-.tipo-psíquico { background-color: #ff9fcf; }
-.tipo-bicho { background-color: #c6e46a; }
-.tipo-roca { background-color: #cdbf8f; }
-.tipo-fantasma { background-color: #b69cdb; }
-.tipo-dragón { background-color: #8d9bff; }
-.tipo-siniestro { background-color: #a0908f; }
-.tipo-acero { background-color: #c4ccd6; }
-.tipo-hada { background-color: #ffb3e0; }
+.tipo-normal {
+    background-color: #e3dccb;
+}
+
+.tipo-fuego {
+    background-color: #ff9d6e;
+}
+
+.tipo-agua {
+    background-color: #7cc4ff;
+}
+
+.tipo-eléctrico {
+    background-color: #ffe066;
+}
+
+.tipo-planta {
+    background-color: #8fe38a;
+}
+
+.tipo-hielo {
+    background-color: #a8ecf0;
+}
+
+.tipo-lucha {
+    background-color: #ff8a80;
+}
+
+.tipo-veneno {
+    background-color: #cf9bff;
+}
+
+.tipo-tierra {
+    background-color: #e8c58a;
+}
+
+.tipo-volador {
+    background-color: #b8c4ff;
+}
+
+.tipo-psíquico {
+    background-color: #ff9fcf;
+}
+
+.tipo-bicho {
+    background-color: #c6e46a;
+}
+
+.tipo-roca {
+    background-color: #cdbf8f;
+}
+
+.tipo-fantasma {
+    background-color: #b69cdb;
+}
+
+.tipo-dragón {
+    background-color: #8d9bff;
+}
+
+.tipo-siniestro {
+    background-color: #a0908f;
+}
+
+.tipo-acero {
+    background-color: #c4ccd6;
+}
+
+.tipo-hada {
+    background-color: #ffb3e0;
+}
 
 .detalle {
     display: grid;
@@ -584,12 +684,13 @@ main:has(.pokedex) > form .error {
         "ataques ataques"
         "volver volver";
 
-    gap: 24px;
+    gap: 18px;
 
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 40px 20px 50px;
+    align-items: start;
 }
 
 .cabecera-detalle {
@@ -609,13 +710,13 @@ main:has(.pokedex) > form .error {
 
 .numero-detalle {
     margin: 0 0 8px;
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 14px;
 }
 
 .cabecera-detalle h1 {
     margin: 0;
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: clamp(18px, 4vw, 30px);
     text-shadow: 3px 3px 0 var(--acento);
 }
@@ -625,7 +726,7 @@ main:has(.pokedex) > form .error {
 
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
 }
 
@@ -633,14 +734,14 @@ main:has(.pokedex) > form .error {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 14px;
+    gap: 0;
+    padding: 10px;
     min-width: 0;
 }
 
-.imagen-detalle > img {
+.imagen-detalle>img {
     width: 280px;
-    height: 280px;
+    height: 190px;
     max-width: 100%;
     object-fit: contain;
 }
@@ -665,6 +766,7 @@ main:has(.pokedex) > form .error {
     border: 3px solid var(--tinta);
     text-align: center;
     overflow: hidden;
+    padding: 4px 0;
 }
 
 .galeria-detalle figure:nth-child(3),
@@ -673,8 +775,8 @@ main:has(.pokedex) > form .error {
 }
 
 .galeria-detalle img {
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 76px;
     max-width: 100%;
     object-fit: contain;
 }
@@ -689,20 +791,20 @@ main:has(.pokedex) > form .error {
 
 .informacion-detalle {
     min-width: 0;
-    padding: 16px;
+    padding: 12px;
 }
 
 .informacion-detalle h2,
 .seccion-detalle h2 {
-    margin: 0 0 16px;
-    font-family: "Press Start 2P", monospace;
+    margin: 0 0 10px;
+    font-family: monospace;
     font-size: 21px;
     line-height: 1.5;
 }
 
 .informacion-detalle p {
     margin: 0;
-    padding: 6px 0;
+    padding: 4px 0;
     border-bottom: 2px dashed var(--cielo);
     font-size: 21px;
 }
@@ -712,7 +814,7 @@ main:has(.pokedex) > form .error {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding-top: 9px;
+    padding-top: 6px;
     font-size: 21px;
 }
 
@@ -728,10 +830,15 @@ main:has(.pokedex) > form .error {
     font-size: 13px;
 }
 
-.detalle > .seccion-detalle:first-of-type {
+.detalle>.seccion-detalle:first-of-type {
     grid-area: estadisticas;
     min-width: 0;
     margin: 0;
+    align-self: stretch;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .seccion-detalle {
@@ -744,21 +851,21 @@ main:has(.pokedex) > form .error {
 }
 
 .estadistica {
-    margin-bottom: 18px;
+    margin-bottom: 10px;
 }
 
 .nombre-estadistica {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     font-size: 23px;
 }
 
 .seccion-detalle .barra {
     width: 100%;
-    height: 20px;
-    padding: 4px;
+    height: 16px;
+    padding: 3px;
     background-color: var(--tinta);
     overflow: hidden;
 }
@@ -769,14 +876,14 @@ main:has(.pokedex) > form .error {
 }
 
 .total-estadisticas {
-    margin: 18px 0 0;
-    padding-top: 10px;
+    margin: 10px 0 0;
+    padding-top: 8px;
     border-top: 2px dashed var(--cielo);
     text-align: right;
     font-size: 21px;
 }
 
-.detalle > .seccion-detalle:nth-of-type(2) {
+.detalle>.seccion-detalle:nth-of-type(2) {
     grid-area: ataques;
     margin-bottom: 0;
 }
@@ -807,16 +914,16 @@ main:has(.pokedex) > form .error {
     box-shadow: 5px 5px 0 var(--tinta);
 }
 
-.ataque > strong {
+.ataque>strong {
     display: block;
     margin-bottom: 9px;
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 14px;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
-.ataque > span {
+.ataque>span {
     display: inline-block;
     margin-top: 4px;
     margin-right: 12px;
@@ -824,11 +931,11 @@ main:has(.pokedex) > form .error {
     vertical-align: middle;
 }
 
-.ataque > span:last-child {
+.ataque>span:last-child {
     margin-right: 0;
 }
 
-.ataque > span strong {
+.ataque>span strong {
     display: inline;
     margin: 0;
     font-family: inherit;
@@ -842,24 +949,77 @@ main:has(.pokedex) > form .error {
     font-size: 10px;
 }
 
-.ataque:has(.tipo-normal) { background-color: #f5f0e7; }
-.ataque:has(.tipo-fuego) { background-color: #ffe3d6; }
-.ataque:has(.tipo-agua) { background-color: #dff1ff; }
-.ataque:has(.tipo-eléctrico) { background-color: #fff7cc; }
-.ataque:has(.tipo-planta) { background-color: #e3f6df; }
-.ataque:has(.tipo-hielo) { background-color: #e4f8fa; }
-.ataque:has(.tipo-lucha) { background-color: #ffe1df; }
-.ataque:has(.tipo-veneno) { background-color: #eee1fa; }
-.ataque:has(.tipo-tierra) { background-color: #f5ead5; }
-.ataque:has(.tipo-volador) { background-color: #e9ecff; }
-.ataque:has(.tipo-psíquico) { background-color: #ffe4f0; }
-.ataque:has(.tipo-bicho) { background-color: #edf7d7; }
-.ataque:has(.tipo-roca) { background-color: #eee9d7; }
-.ataque:has(.tipo-fantasma) { background-color: #e9e0f5; }
-.ataque:has(.tipo-dragón) { background-color: #e2e5ff; }
-.ataque:has(.tipo-siniestro) { background-color: #e8e4e3; }
-.ataque:has(.tipo-acero) { background-color: #edf0f4; }
-.ataque:has(.tipo-hada) { background-color: #ffe7f4; }
+.ataque:has(.tipo-normal) {
+    background-color: #f5f0e7;
+}
+
+.ataque:has(.tipo-fuego) {
+    background-color: #ffe3d6;
+}
+
+.ataque:has(.tipo-agua) {
+    background-color: #dff1ff;
+}
+
+.ataque:has(.tipo-eléctrico) {
+    background-color: #fff7cc;
+}
+
+.ataque:has(.tipo-planta) {
+    background-color: #e3f6df;
+}
+
+.ataque:has(.tipo-hielo) {
+    background-color: #e4f8fa;
+}
+
+.ataque:has(.tipo-lucha) {
+    background-color: #ffe1df;
+}
+
+.ataque:has(.tipo-veneno) {
+    background-color: #eee1fa;
+}
+
+.ataque:has(.tipo-tierra) {
+    background-color: #f5ead5;
+}
+
+.ataque:has(.tipo-volador) {
+    background-color: #e9ecff;
+}
+
+.ataque:has(.tipo-psíquico) {
+    background-color: #ffe4f0;
+}
+
+.ataque:has(.tipo-bicho) {
+    background-color: #edf7d7;
+}
+
+.ataque:has(.tipo-roca) {
+    background-color: #eee9d7;
+}
+
+.ataque:has(.tipo-fantasma) {
+    background-color: #e9e0f5;
+}
+
+.ataque:has(.tipo-dragón) {
+    background-color: #e2e5ff;
+}
+
+.ataque:has(.tipo-siniestro) {
+    background-color: #e8e4e3;
+}
+
+.ataque:has(.tipo-acero) {
+    background-color: #edf0f4;
+}
+
+.ataque:has(.tipo-hada) {
+    background-color: #ffe7f4;
+}
 
 .boton-volver {
     grid-area: volver;
@@ -887,7 +1047,7 @@ main.batalla {
     padding: 40px 20px 50px;
 }
 
-main.batalla > h1 {
+main.batalla>h1 {
     margin: 0 0 18px;
     padding: 22px 26px;
     text-align: center;
@@ -896,14 +1056,14 @@ main.batalla > h1 {
     border: var(--pixel) solid var(--tinta);
     box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: clamp(18px, 3.5vw, 30px);
     font-weight: normal;
     line-height: 1.5;
     text-shadow: 3px 3px 0 var(--acento);
 }
 
-main.batalla > p:first-of-type {
+main.batalla>p:first-of-type {
     width: fit-content;
     max-width: 100%;
     margin: 0 auto 18px;
@@ -915,26 +1075,26 @@ main.batalla > p:first-of-type {
     font-size: 24px;
 }
 
-main.batalla > h2 {
+main.batalla>h2 {
     margin: 0 0 14px;
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 18px;
     font-weight: normal;
     line-height: 1.5;
     text-shadow: 2px 2px 0 var(--papel);
 }
 
-main.batalla > .lista-ataques {
+main.batalla>.lista-ataques {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     margin: 0 0 28px;
 }
 
-main.batalla > .lista-ataques .ataque {
+main.batalla>.lista-ataques .ataque {
     padding: 16px;
 }
 
-main.batalla > a {
+main.batalla>a {
     display: block;
     width: fit-content;
     max-width: 100%;
@@ -946,14 +1106,14 @@ main.batalla > a {
     border: 3px solid var(--tinta);
     box-shadow: 3px 3px 0 var(--tinta);
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 13px;
     text-align: center;
     text-decoration: none;
     transition: 0.15s;
 }
 
-main.batalla > a:hover {
+main.batalla>a:hover {
     background-color: var(--acento);
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 var(--tinta);
@@ -1031,7 +1191,7 @@ main.batalla > a:hover {
     border: var(--pixel) solid var(--tinta);
     box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
 
-    font-family: "Press Start 2P", monospace;
+    font-family: monospace;
     font-size: 13px;
     line-height: 1.6;
     text-decoration: none;
@@ -1070,9 +1230,6 @@ main.batalla > a:hover {
 }
 
 @media (max-width: 850px) {
-    .cabecera {
-        padding: 18px 30px;
-    }
 
     .panel-batalla {
         grid-template-columns: 1fr;
@@ -1083,7 +1240,7 @@ main.batalla > a:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    main:has(.pokedex) > form:first-of-type {
+    main:has(.pokedex)>form:first-of-type {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
@@ -1095,6 +1252,8 @@ main.batalla > a:hover {
             "estadisticas"
             "ataques"
             "volver";
+        gap: 18px;
+        align-items: start;
     }
 
     .galeria-detalle {
@@ -1103,8 +1262,9 @@ main.batalla > a:hover {
     }
 
     .galeria-detalle img {
-        width: 105px;
-        height: 105px;
+        width: 100px;
+        height: 76px;
+        object-fit: cover;
     }
 
     .galeria-detalle figcaption {
@@ -1115,13 +1275,6 @@ main.batalla > a:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    
-
-    
-
-    
-
-    
 }
 
 @media (max-width: 600px) {
@@ -1129,14 +1282,8 @@ main.batalla > a:hover {
         font-size: 20px;
     }
 
-    .cabecera {
-        flex-direction: column;
-        gap: 14px;
-        padding: 14px 15px;
-    }
-
     .logo {
-        font-size: 14px;
+        font-size: 12px;
         gap: 10px;
     }
 
@@ -1159,17 +1306,6 @@ main.batalla > a:hover {
         text-shadow: 1px 1px 0 var(--tinta);
     }
 
-    .navegacion {
-        width: 100%;
-        justify-content: center;
-        margin-left: 0;
-    }
-
-    .enlace-nav {
-        padding: 9px 12px;
-        font-size: 9px;
-    }
-
     .inicio {
         padding: 30px 15px;
     }
@@ -1181,16 +1317,6 @@ main.batalla > a:hover {
     .panel-inicio p {
         font-size: 23px;
     }
-
-    
-
-    
-
-    
-
-    
-
-    
 
     .panel-batalla {
         width: 100%;
@@ -1215,64 +1341,65 @@ main.batalla > a:hover {
         gap: 18px;
     }
 
-    main:has(.pokedex) > form {
+    main:has(.pokedex)>form {
         width: calc(100% - 30px);
         padding: 15px;
     }
 
-    main:has(.pokedex) > form:first-of-type {
+    main:has(.pokedex)>form:first-of-type {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    main:has(.pokedex) > form:first-of-type label,
-    main:has(.pokedex) > form:first-of-type input,
-    main:has(.pokedex) > form:first-of-type select,
-    main:has(.pokedex) > form:first-of-type button {
+    main:has(.pokedex)>form:first-of-type label,
+    main:has(.pokedex)>form:first-of-type input,
+    main:has(.pokedex)>form:first-of-type select,
+    main:has(.pokedex)>form:first-of-type button {
         grid-column: 1;
     }
 
-    
-
-    main:has(.pokedex) > form:first-of-type .filtro-estadisticas {
+    main:has(.pokedex)>form:first-of-type .filtro-estadisticas {
         grid-column: 1;
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    main:has(.pokedex) > form:first-of-type .filtro-estadisticas select {
+    main:has(.pokedex)>form:first-of-type .filtro-estadisticas select {
         flex: 1;
         width: auto;
         min-width: 0;
     }
 
-    main:has(.pokedex) > form:first-of-type .filtro-estadisticas input {
+    main:has(.pokedex)>form:first-of-type .filtro-estadisticas input {
         width: 90px;
         flex-shrink: 0;
     }
 
-    main:has(.pokedex) > form:nth-of-type(2) {
+    main:has(.pokedex)>form:nth-of-type(2) {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    main:has(.pokedex) > form:nth-of-type(2) label,
-    main:has(.pokedex) > form:nth-of-type(2) input,
-    main:has(.pokedex) > form:nth-of-type(2) button {
+    main:has(.pokedex)>form:nth-of-type(2) label,
+    main:has(.pokedex)>form:nth-of-type(2) input,
+    main:has(.pokedex)>form:nth-of-type(2) button {
         grid-column: 1;
     }
 
     .detalle {
         padding: 30px 15px;
         gap: 18px;
+        align-items: start;
     }
 
     .imagen-detalle {
-        padding: 12px;
+        padding: 10px;
+        gap: 0;
     }
 
-    .imagen-detalle > img {
-        width: 250px;
-        height: 250px;
+    .imagen-detalle>img {
+        width: 280px;
+        height: 190px;
+        object-fit: contain;
     }
 
     .galeria-detalle {
@@ -1282,7 +1409,8 @@ main.batalla > a:hover {
 
     .galeria-detalle img {
         width: 100px;
-        height: 100px;
+        height: 76px;
+        object-fit: cover;
     }
 
     .galeria-detalle figcaption {
@@ -1293,13 +1421,14 @@ main.batalla > a:hover {
     }
 
     .informacion-detalle {
-        padding: 14px;
+        padding: 12px;
     }
 
     .informacion-detalle p,
     .tipos-detalle,
     .nombre-estadistica {
         font-size: 20px;
+        margin-bottom: 4px;
     }
 
     .informacion-detalle h2,
@@ -1325,11 +1454,11 @@ main.batalla > a:hover {
         font-size: 18px;
     }
 
-    .ataque > strong {
+    .ataque>strong {
         font-size: 13px;
     }
 
-    .ataque > span {
+    .ataque>span {
         font-size: 16px;
     }
 
@@ -1337,41 +1466,33 @@ main.batalla > a:hover {
         padding: 30px 15px;
     }
 
-    main.batalla > h1 {
+    main.batalla>h1 {
         padding: 18px 12px;
         font-size: 17px;
     }
 
-    main.batalla > p:first-of-type {
+    main.batalla>p:first-of-type {
         max-width: 100%;
         text-align: center;
         font-size: 21px;
     }
 
-    
-
-    
-
-    
-
-    
-
-    main.batalla > h2 {
+    main.batalla>h2 {
         font-size: 15px;
     }
 
-    main.batalla > .lista-ataques {
+    main.batalla>.lista-ataques {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    main.batalla > a {
+    main.batalla>a {
         padding: 13px 15px;
         font-size: 10px;
     }
 }
 
 main.batalla .titulo-batalla {
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 28px;
     font-weight: bold;
     margin: 28px 0 16px;
@@ -1388,21 +1509,13 @@ main.batalla .ataque:hover {
     box-shadow: 3px 3px 0 var(--tinta);
 }
 
-
-
-
-
-
-
-
-
 main.batalla .ataque form {
     margin-top: auto;
 }
 
 .boton-ataque {
     width: 100%;
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 22px;
     line-height: 1.2;
 }
@@ -1447,7 +1560,7 @@ main.batalla button:focus-visible {
 .turno-autor {
     display: block;
     margin-bottom: 5px;
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 22px;
     font-weight: bold;
     text-transform: uppercase;
@@ -1480,7 +1593,7 @@ main.batalla button:focus-visible {
 
 .resultado-batalla h2 {
     margin: 0 0 14px;
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 36px;
     font-weight: bold;
     line-height: 1.2;
@@ -1505,7 +1618,7 @@ main.batalla button:focus-visible {
 
 .acciones-batalla button,
 .acciones-batalla a {
-    font-family: "VT323", monospace;
+    font-family: monospace;
     font-size: 22px;
     line-height: 1.2;
     text-align: center;
@@ -1513,16 +1626,9 @@ main.batalla button:focus-visible {
 
 @media (max-width: 600px) {
 
-    
-
-    
-
     main.batalla .titulo-batalla {
         font-size: 26px;
     }
-
-
-
 
     .historial-batalla {
         padding: 10px;
@@ -1557,8 +1663,8 @@ main.batalla button:focus-visible {
 
 }
 
-
-.inicio, main.batalla {
+.inicio,
+main.batalla {
     max-width: 1000px;
 }
 
@@ -1595,7 +1701,6 @@ main.batalla button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-
 .campo {
     display: flex;
     flex-direction: column;
@@ -1608,17 +1713,17 @@ main.batalla button:focus-visible {
     position: relative;
     z-index: 1;
     display: block;
-    width: 150px;
-    height: 150px;
+    width: 190px;
+    height: 190px;
     max-width: 100%;
     object-fit: contain;
 }
 
 .suelo {
-    width: 140px;
+    width: 160px;
     max-width: 100%;
     height: 22px;
-    margin-top: -53px;
+    margin-top: -67px;
     background-color: var(--menta);
     border: 3px solid var(--tinta);
     border-radius: 50%;
@@ -1636,12 +1741,30 @@ main.batalla button:focus-visible {
     color: var(--menta);
 }
 
-.barra-ps.ps-medio { color: var(--acento); }
-.barra-ps.ps-bajo { color: var(--rojo); }
-.barra-ps::-webkit-progress-bar { background-color: var(--papel); }
-.barra-ps::-webkit-progress-value { background-color: currentColor; }
-.barra-ps::-moz-progress-bar { background-color: currentColor; }
-.campo.debilitado img { opacity: 0.4; filter: grayscale(100%); }
+.barra-ps.ps-medio {
+    color: var(--acento);
+}
+
+.barra-ps.ps-bajo {
+    color: var(--rojo);
+}
+
+.barra-ps::-webkit-progress-bar {
+    background-color: var(--papel);
+}
+
+.barra-ps::-webkit-progress-value {
+    background-color: currentColor;
+}
+
+.barra-ps::-moz-progress-bar {
+    background-color: currentColor;
+}
+
+.campo.debilitado img {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
 
 .estado-pokemon {
     color: #b63838;
@@ -1650,16 +1773,44 @@ main.batalla button:focus-visible {
     text-transform: uppercase;
 }
 
-.panel-batalla { width: 100%; }
-main.batalla > .dialogo { margin-bottom: 24px; }
+.panel-batalla {
+    width: 100%;
+}
+
+main.batalla>.dialogo {
+    margin-bottom: 24px;
+}
 
 @media (max-width: 600px) {
-    .arena { min-height: 280px; padding: 12px; gap: 8px; }
-    .estado { padding: 8px; font-size: 18px; }
-    .estado strong { font-size: 20px; }
-    .campo img { width: 120px; height: 120px; }
-    .suelo { width: 100px; height: 18px; margin-top: -42px; }
-    .estado-pokemon { font-size: 16px; }
+    .arena {
+        min-height: 280px;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .estado {
+        padding: 8px;
+        font-size: 18px;
+    }
+
+    .estado strong {
+        font-size: 20px;
+    }
+
+    .campo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .suelo {
+        width: 100px;
+        height: 18px;
+        margin-top: -42px;
+    }
+
+    .estado-pokemon {
+        font-size: 16px;
+    }
 }
 
 .participante {
@@ -1669,36 +1820,100 @@ main.batalla > .dialogo { margin-bottom: 24px; }
     min-width: 0;
     gap: 0;
 }
-.participante-enemigo { grid-area: enemigo; align-self: start; }
-.participante-aliado { grid-area: aliado; align-self: end; }
-.estado { text-align: center; }
-.campo img { image-rendering: pixelated; }
-.inicio .panel-batalla { gap: 14px; }
-.inicio .dialogo, .inicio .bienvenida, .inicio .panel-batalla form { padding: 14px 18px; }
-.inicio .bienvenida { gap: 10px; }
-.inicio .dialogo::after { content: none; }
-.inicio .bienvenida a, .inicio .panel-batalla .boton-inicio {
-    font-family: "VT323", monospace;
+
+.participante-enemigo {
+    grid-area: enemigo;
+    align-self: start;
+}
+
+.participante-aliado {
+    grid-area: aliado;
+    align-self: end;
+}
+
+.estado {
+    text-align: left;
+}
+
+.campo img {
+    image-rendering: pixelated;
+}
+
+.inicio .panel-batalla {
+    gap: 14px;
+}
+
+.inicio .dialogo,
+.inicio .bienvenida,
+.inicio .panel-batalla form {
+    padding: 14px 18px;
+}
+
+.inicio .bienvenida {
+    gap: 10px;
+}
+
+.inicio .dialogo::after {
+    content: none;
+}
+
+.inicio .bienvenida a,
+.inicio .panel-batalla .boton-inicio {
+    font-family: monospace;
     font-size: 22px;
     padding: 10px 16px;
 }
-.ataque > strong {
-    font-family: "VT323", monospace;
+
+.ataque>strong {
+    font-family: monospace;
     font-size: 22px;
     font-weight: bold;
     line-height: 1.2;
 }
-.ataque > span { display: block; margin: 3px 0; font-size: 18px; }
-.ataque .tipo-pokemon { font-family: "VT323", monospace; font-size: 16px; }
-main.batalla .ataque > strong { font-size: 28px; }
-main.batalla .ataque > span { font-size: 20px; }
-main.batalla .ataque form { padding-top: 8px; }
+
+.ataque>span {
+    display: block;
+    margin: 3px 0;
+    font-size: 18px;
+}
+
+.ataque .tipo-pokemon {
+    font-family: monospace;
+    font-size: 16px;
+}
+
+main.batalla .ataque>strong {
+    font-size: 28px;
+}
+
+main.batalla .ataque>span {
+    font-size: 20px;
+}
+
+main.batalla .ataque form {
+    padding-top: 8px;
+}
+
 @media (max-width: 600px) {
-    .arena { min-height: 300px; }
-    .estado strong { font-size: 18px; }
-    .estado { font-size: 16px; }
-    main.batalla .ataque > strong { font-size: 24px; }
-    main.batalla .ataque > span { font-size: 18px; }
+    .arena {
+        min-height: 300px;
+    }
+
+    .estado strong {
+        font-size: 18px;
+    }
+
+    .estado {
+        font-size: 16px;
+    }
+
+    main.batalla .ataque>strong {
+        font-size: 24px;
+    }
+
+    main.batalla .ataque>span {
+        font-size: 18px;
+    }
 }
 
 main.batalla .lista-ataques .ataque {
@@ -1708,11 +1923,11 @@ main.batalla .lista-ataques .ataque {
     align-items: center;
 }
 
-main.batalla .ataque > strong {
+main.batalla .ataque>strong {
     grid-column: 1 / -1;
 }
 
-main.batalla .ataque > span {
+main.batalla .ataque>span {
     grid-column: 1;
 }
 
@@ -1755,4 +1970,86 @@ main.batalla .boton-ataque {
 .boton-nueva-batalla::after {
     content: "▶";
     margin-left: 10px;
+}
+
+.inicio .bienvenida .mensaje-bienvenida {
+    font-size: 20px;
+    margin: 0;
+}
+
+@keyframes espera-pokemon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .inicio .campo:not(.debilitado) img,
+    .batalla .campo:not(.debilitado) img {
+        animation: espera-pokemon 1.8s ease-in-out infinite;
+    }
+
+    .inicio .participante-enemigo img,
+    .batalla .participante-enemigo img {
+        animation-delay: 0.9s;
+    }
+}
+
+.panel-inicio h1,
+.titulo-pokedex,
+.cabecera-detalle h1,
+main.batalla>h1 {
+    font-family: "Press Start 2P", monospace;
+}
+
+@media (max-width: 600px) {
+    .imagen-detalle>img {
+        width: 220px;
+        height: 170px;
+        object-fit: contain;
+    }
+
+    .galeria-detalle img {
+        object-fit: contain;
+    }
+}
+
+.inicio .bienvenida .saludo-bienvenida {
+    font-weight: 700;
+    font-size: 26px;
+}
+
+.inicio .bienvenida .saludo-bienvenida strong {
+    font-weight: 700;
+}
+
+.inicio .panel-batalla form label {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.inicio .panel-batalla form input[type="text"] {
+    font-size: 24px;
+}
+
+main.batalla .ataque > .efecto-ataque {
+    grid-column: 1 / -1;
+    grid-row: 5;
+}
+
+main.batalla .ataque:not(:has(form)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 600px) {
+    main.batalla .ataque > .efecto-ataque {
+        grid-row: auto;
+    }
 }

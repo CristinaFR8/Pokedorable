@@ -43,7 +43,7 @@
             <span><strong>Potencia:</strong> {{ ataque.potencia if ataque.potencia else "Sin daño" }}</span>
             <span><strong>Precisión:</strong> {{ ataque.precision ~ "%" if ataque.precision is not none else "Siempre acierta" }}</span>
             {% if ataque.efecto %}
-                <span><strong>Efecto:</strong> {{ ataque.efecto }}</span>
+                <span class="efecto-ataque"><strong>Efecto:</strong> {{ ataque.efecto }}</span>
             {% endif %}
             {% if not battle.is_over() %}
                 <form method="POST" action="{{ url_for('battle.batalla') }}">

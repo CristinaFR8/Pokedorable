@@ -31,13 +31,13 @@
 <div class="panel-batalla">
     <div class="dialogo">
         <p>¡Un <strong>{{ pokemon_destacado.name|capitalize }}</strong> salvaje apareció!<br><br>
-            Prepara tu Pokédex y descubre todos los Pokémon.<br><br>
-            ¡Tu aventura comienza aquí, entrenador/@!</p>
+            ¡Prepárate para combatir!<br><br>
+            ¡Tu aventura comienza aquí, entrenad@r!</p>
     </div>
     {% if not session.get('trainer') %}
         <form action="{{ url_for('main.index') }}" method="POST">
             {{ form.hidden_tag() }}
-            {{ form.trainer.label }}
+            {{ form.trainer.label(text="Nombre del entrenad@r:") }}
             {{ form.trainer(placeholder="Introduce tu nombre") }}
             {% for error in form.trainer.errors %}
                 <p class="error">{{ error }}</p>
@@ -46,7 +46,8 @@
         </form>
     {% else %}
         <div class="bienvenida">
-            <p>¡Bienvenid@, {{ session.get('trainer') }}!</p>
+            <p class="saludo-bienvenida"><strong>¡Bienvenid@, {{ session.get('trainer') }}!</strong></p>
+            <p class="mensaje-bienvenida">¿Todo listo para tu próxima aventura?</p>
             <a href="{{ url_for('battle.listado_pokemons') }}">Ir a la Pokédex</a>
         </div>
     {% endif %}

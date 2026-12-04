@@ -23,6 +23,7 @@ Aplicación web desarrollada con Python y Flask para consultar una selección de
 - Control de ataques no válidos y de batallas finalizadas.
 - Posibilidad de iniciar una nueva batalla contra otro rival o volver a la Pokédex.
 - Sesión para conservar el entrenador, el Pokémon elegido y el estado de la batalla durante la navegación.
+- Posibilidad de continuar una batalla activa desde la barra de navegación sin perder el progreso.
 - Cierre de sesión mediante una petición POST.
 
 ## Tecnologías
@@ -220,6 +221,14 @@ Primero actúa el Pokémon del entrenador y, si el rival sigue teniendo puntos d
 Después de ejecutar los movimientos, se actualiza la batalla en la sesión y se redirige a `/battle` mediante una petición GET. Esto evita que se repita el ataque al recargar la página.
 
 Cuando uno de los Pokémon llega a cero puntos de salud, se muestra el resultado de la batalla y desaparecen los botones de ataque.
+
+### Continuar una batalla
+
+La barra de navegación muestra el botón «Continuar batalla» únicamente cuando existe una batalla en la sesión y su ganador es `None`.
+
+Este enlace permite regresar a `/battle` desde otras vistas, conservando el rival, los movimientos, los puntos de salud, el historial y los aumentos de ataque. No se crea una nueva batalla al utilizar este enlace.
+
+Si se selecciona un Pokémon mediante el formulario de la Pokédex, se inicia una nueva batalla.
 
 ### Nueva batalla — `/battle/new`
 
@@ -514,6 +523,8 @@ Durante el desarrollo se han realizado pruebas manuales para comprobar:
 - Finalización de la batalla cuando un Pokémon llega a cero puntos de salud.
 - Creación de una nueva batalla contra otro rival.
 - Conservación del estado al recargar la página.
+- Continuación de una batalla activa desde Inicio y la Pokédex sin perder el progreso.
+- Desaparición del enlace «Continuar batalla» al finalizar el combate.
 - Conservación de los aumentos de ataque al recargar la página.
 - Rechazo de movimientos no válidos.
 - Rechazo de peticiones de ataque después de finalizar la batalla.

@@ -170,7 +170,7 @@ def traducir_ataques(ataques):
         aumento = Battle.MOVE_EFFECTS.get(ataque.name, 0)
 
         if aumento == 1:
-            efecto = "Aumenta el ataque un nivel."
+            efecto = "Aumenta el ataque"
         elif aumento > 1:
             efecto = f"Aumenta el ataque {aumento} niveles."
 
