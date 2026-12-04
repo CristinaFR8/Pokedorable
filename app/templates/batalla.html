@@ -1,163 +1,88 @@
 {% extends "base.html" %}
-
-{% block titulo %}
-Batalla Pokémon
-{% endblock %}
-
+{% block titulo %}Batalla Pokémon{% endblock %}
+{% block clase_main %}batalla{% endblock %}
 {% block contenido %}
-
 {% if battle.is_over() %}
     <h1>¡Batalla finalizada!</h1>
 {% else %}
     <h1>¡Preparados para el combate!</h1>
 {% endif %}
-
 <p>Entrenador: <strong>{{ trainer }}</strong></p>
-
-<div class="combate">
-
-    <div class="contrincante">
-
-        <h2>{{ pokemon_rival.name|capitalize }}</h2>
-
-        <p>
-            PS {{ battle.current_hp(1) }}/{{ pokemon_rival.max_hp() }}
-        </p>
-
-        <img src="{{ pokemon_rival.sprites.front_default }}" alt="{{ pokemon_rival.name|capitalize }}">
-
-    </div>
-
-    <div class="contrincante">
-
-        <img src="{{ pokemon_elegido.sprites.back_default }}" alt="{{ pokemon_elegido.name|capitalize }} de espaldas">
-
-        <h2>{{ pokemon_elegido.name|capitalize }}</h2>
-
-        <p>
-            PS {{ battle.current_hp(0) }}/{{ pokemon_elegido.max_hp() }}
-        </p>
-
-    </div>
-
-</div>
-
-{% if not battle.is_over() %}
-
-    <p>
-        ¡{{ pokemon_elegido.name|capitalize }} de {{ trainer }}
-        se enfrenta a {{ pokemon_rival.name|capitalize }}!
-    </p>
-
-{% endif %}
-
-{% if error %}
-    <p class="error">{{ error }}</p>
-{% endif %}
-
-<h2>Tus cuatro ataques</h2>
-
-<div class="lista-ataques">
-
-    {% for ataque in ataques_traducidos %}
-
-    <div class="ataque">
-
-        <strong>
-            {{ ataque.nombre }}
-        </strong>
-
-        <span>
-            <strong>Tipo:</strong>
-
-            <span class="tipo-pokemon tipo-{{ ataque.tipo|lower }}">
-                {{ ataque.tipo }}
-            </span>
-        </span>
-
-        <span>
-            <strong>Precisión:</strong>
-
-            {% if ataque.precision is not none %}
-                {{ ataque.precision }}%
-            {% else %}
-                Siempre acierta
+{% set participantes = [(pokemon_rival, battle.current_hp(1), pokemon_rival.max_hp(), true), (pokemon_elegido, battle.current_hp(0), pokemon_elegido.max_hp(), false)] %}
+<div class="arena">
+    {% for pokemon, ps, maximo, enemigo in participantes %}
+        {% set porcentaje = ps * 100 / maximo %}
+        <div class="participante {{ 'participante-enemigo' if enemigo else 'participante-aliado' }}">
+        <div class="estado {{ 'estado-enemigo' if enemigo else 'estado-aliado' }}">
+            <strong>{{ pokemon.name|capitalize }}</strong>
+            <span>PS {{ ps }}/{{ maximo }}</span>
+            <progress class="barra-ps {% if porcentaje <= 20 %}ps-bajo{% elif porcentaje <= 50 %}ps-medio{% endif %}"
+                      value="{{ ps }}" max="{{ maximo }}" aria-label="PS de {{ pokemon.name|capitalize }}"></progress>
+            {% if ps == 0 %}
+                <span class="estado-pokemon">Debilitado</span>
             {% endif %}
-        </span>
-
-        <span>
-            <strong>Potencia:</strong>
-
-            {% if ataque.potencia %}
-                {{ ataque.potencia }}
-            {% else %}
-                Sin daño
-            {% endif %}
-        </span>
-
-        {% if ataque.efecto %}
-
-            <span>
-                <strong>Efecto:</strong>
-                {{ ataque.efecto }}
-            </span>
-
-        {% endif %}
-
-        {% if not battle.is_over() %}
-
-            <form method="POST" action="{{ url_for('battle.batalla') }}">
-
-                <button type="submit"
-                        name="move"
-                        value="{{ ataque.nombre_original }}">
-                    Usar movimiento
-                </button>
-
-            </form>
-
-        {% endif %}
-
-    </div>
-
+        </div>
+        <div class="campo {{ 'campo-enemigo' if enemigo else 'campo-aliado' }} {% if ps == 0 %}debilitado{% endif %}">
+            <img src="{{ pokemon.sprites.front_default if enemigo else pokemon.sprites.back_default }}"
+                 alt="{{ pokemon.name|capitalize }}{% if not enemigo %} de espaldas{% endif %}">
+            <div class="suelo"></div>
+        </div>
+        </div>
     {% endfor %}
-
 </div>
-
-<h2>Historial de la batalla</h2>
-
-{% if historial %}
-
-    <ol>
-        {% for mensaje in historial %}
-            <li>{{ mensaje }}</li>
-        {% endfor %}
-    </ol>
-
-{% else %}
-
-    <p>La batalla todavía no ha comenzado.</p>
-
+{% if not battle.is_over() %}
+    <div class="dialogo"><p>¡{{ pokemon_elegido.name|capitalize }} de {{ trainer }} se enfrenta a {{ pokemon_rival.name|capitalize }}!</p></div>
 {% endif %}
-
-{% if battle.is_over() %}
-
-    <h2>¡Fin de la batalla!</h2>
-
-    {% if battle.winner == 0 %}
-        <p>¡Enhorabuena, {{ trainer }}! Has ganado la batalla.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<h2 class="titulo-batalla">Tus movimientos</h2>
+<div class="lista-ataques">
+    {% for ataque in ataques_traducidos %}
+        <div class="ataque">
+            <strong>{{ ataque.nombre }}</strong>
+            <span><strong>Tipo:</strong> <span class="tipo-pokemon tipo-{{ ataque.tipo|lower }}">{{ ataque.tipo }}</span></span>
+            <span><strong>Potencia:</strong> {{ ataque.potencia if ataque.potencia else "Sin daño" }}</span>
+            <span><strong>Precisión:</strong> {{ ataque.precision ~ "%" if ataque.precision is not none else "Siempre acierta" }}</span>
+            {% if ataque.efecto %}
+                <span><strong>Efecto:</strong> {{ ataque.efecto }}</span>
+            {% endif %}
+            {% if not battle.is_over() %}
+                <form method="POST" action="{{ url_for('battle.batalla') }}">
+                    <button type="submit" class="boton-pokemon boton-ataque" name="move" value="{{ ataque.nombre_original }}">Usar</button>
+                </form>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+<h2 class="titulo-batalla">Historial de la batalla</h2>
+<div class="historial-batalla">
+    {% if historial %}
+        <ol>
+            {% for mensaje in historial %}
+                <li class="{{ 'turno-entrenador' if battle.turns[loop.index0].attacker == 0 else 'turno-cpu' }}">
+                    <span class="turno-autor">{{ "Entrenador" if battle.turns[loop.index0].attacker == 0 else "CPU" }}</span>
+                    <span>{{ mensaje }}</span>
+                </li>
+            {% endfor %}
+        </ol>
     {% else %}
-        <p>La CPU ha ganado la batalla.</p>
+        <p>La batalla todavía no ha comenzado.</p>
     {% endif %}
-
-    <form method="POST" action="{{ url_for('battle.nueva_batalla') }}">
-        <button type="submit">Nueva batalla</button>
-    </form>
-
+</div>
+{% if battle.is_over() %}
+    <section class="resultado-batalla {{ 'victoria' if battle.winner == 0 else 'derrota' }}">
+        {% if battle.winner == 0 %}
+            <h2>¡Victoria!</h2><p>¡Enhorabuena, {{ trainer }}! Has ganado la batalla.</p>
+        {% else %}
+            <h2>¡Derrota!</h2><p>La CPU ha ganado la batalla.</p>
+        {% endif %}
+    </section>
 {% endif %}
-
-<a href="{{ url_for('battle.listado_pokemons') }}">
-    Volver a la Pokédex
-</a>
-
+<div class="acciones-batalla">
+    <a class="boton-volver" href="{{ url_for('battle.listado_pokemons') }}">Volver a la Pokédex</a>
+    {% if battle.is_over() %}
+        <form method="POST" action="{{ url_for('battle.nueva_batalla') }}">
+            <button type="submit" class="boton-inicio boton-nueva-batalla">Nueva batalla</button>
+        </form>
+    {% endif %}
+</div>
 {% endblock %}

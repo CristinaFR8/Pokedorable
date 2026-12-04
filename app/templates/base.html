@@ -39,6 +39,12 @@
             </a>
             {% endif %}
 
+            {% if session.get('trainer') and session.get('battle') and session['battle']['winner'] is none and request.endpoint != 'battle.batalla' %}
+            <a class="enlace-nav" href="{{ url_for('battle.batalla') }}">
+                Continuar batalla
+            </a>
+            {% endif %}
+
             {% if session.get('trainer') %}
             <form action="{{ url_for('main.logout') }}" method="POST">
                 <button class="enlace-nav" type="submit">

@@ -1,134 +1,54 @@
 {% extends "base.html" %}
-
-{% block titulo %}
-{{ proyecto }}
-{% endblock %}
-
-{% block clase_main %}
-inicio
-{% endblock %}
-
+{% block titulo %}{{ proyecto }}{% endblock %}
+{% block clase_main %}inicio{% endblock %}
 {% block contenido %}
-
 <div class="panel-inicio">
-
     <h1>¡Bienvenid@ a Pokédorable!</h1>
-
-    <p>
-        Parecen una monada... hasta que empieza el combate.
-    </p>
-
+    <p>Parecen una monada... hasta que empieza el combate.</p>
 </div>
-
+{% set participantes = [(pokemon_destacado, pokemon_destacado.stats[0].value, pokemon_destacado.stats[0].value, true), (pokemon_aliado, pokemon_aliado.stats[0].value, pokemon_aliado.stats[0].value, false)] %}
 <div class="arena">
-
-    <div class="estado estado-enemigo">
-
-        <strong>
-            {{ pokemon_destacado.name|capitalize }}
-        </strong>
-
-        <div class="barra">
-            <div class="barra-relleno alto" style="width: 100%;"></div>
+    {% for pokemon, ps, maximo, enemigo in participantes %}
+        {% set porcentaje = ps * 100 / maximo %}
+        <div class="participante {{ 'participante-enemigo' if enemigo else 'participante-aliado' }}">
+        <div class="estado {{ 'estado-enemigo' if enemigo else 'estado-aliado' }}">
+            <strong>{{ pokemon.name|capitalize }}</strong>
+            <span>PS {{ ps }}/{{ maximo }}</span>
+            <progress class="barra-ps {% if porcentaje <= 20 %}ps-bajo{% elif porcentaje <= 50 %}ps-medio{% endif %}"
+                      value="{{ ps }}" max="{{ maximo }}" aria-label="PS de {{ pokemon.name|capitalize }}"></progress>
+            {% if ps == 0 %}
+                <span class="estado-pokemon">Debilitado</span>
+            {% endif %}
         </div>
-
-        <span>
-            PS {{ pokemon_destacado.stats[0].value }}/{{ pokemon_destacado.stats[0].value }}
-        </span>
-
-    </div>
-
-    <div class="campo campo-enemigo">
-
-        <img src="{{ pokemon_destacado.sprites.front_default }}" alt="{{ pokemon_destacado.name|capitalize }}">
-
-        <div class="suelo"></div>
-
-    </div>
-
-    <div class="campo campo-aliado">
-
-        <img src="{{ pokemon_aliado.sprites.back_default }}" alt="{{ pokemon_aliado.name|capitalize }} de espaldas">
-
-        <div class="suelo"></div>
-
-    </div>
-
-    <div class="estado estado-aliado">
-
-        <strong>
-            {{ pokemon_aliado.name|capitalize }}
-        </strong>
-
-        <div class="barra">
-            <div class="barra-relleno alto" style="width: 100%;"></div>
+        <div class="campo {{ 'campo-enemigo' if enemigo else 'campo-aliado' }} {% if ps == 0 %}debilitado{% endif %}">
+            <img src="{{ pokemon.sprites.front_default if enemigo else pokemon.sprites.back_default }}"
+                 alt="{{ pokemon.name|capitalize }}{% if not enemigo %} de espaldas{% endif %}">
+            <div class="suelo"></div>
         </div>
-
-        <span>
-            PS {{ pokemon_aliado.stats[0].value }}/{{ pokemon_aliado.stats[0].value }}
-        </span>
-
-    </div>
-
+        </div>
+    {% endfor %}
 </div>
-
 <div class="panel-batalla">
-
     <div class="dialogo">
-
-        <p>
-            ¡Un
-            <strong>{{ pokemon_destacado.name|capitalize }}</strong>
-            salvaje apareció!
-
-            <br><br>
-
-            Prepara tu Pokédex y descubre todos los Pokémon.
-            <br><br>
-
-            ¡Tu aventura comienza aquí, entrenador/@!
-        </p>
-
+        <p>¡Un <strong>{{ pokemon_destacado.name|capitalize }}</strong> salvaje apareció!<br><br>
+            Prepara tu Pokédex y descubre todos los Pokémon.<br><br>
+            ¡Tu aventura comienza aquí, entrenador/@!</p>
     </div>
-
     {% if not session.get('trainer') %}
-
-    <form action="{{ url_for('main.index') }}" method="POST">
-
-        {{ form.hidden_tag() }}
-
-        {{ form.trainer.label }}
-
-        {{ form.trainer(placeholder="Introduce tu nombre") }}
-
-        {% if form.trainer.errors %}
-        {% for error in form.trainer.errors %}
-        <p class="error">
-            {{ error }}
-        </p>
-        {% endfor %}
-        {% endif %}
-
-        <button class="boton-inicio" type="submit">
-            Entrar en la Pokédex
-        </button>
-
-    </form>
-
+        <form action="{{ url_for('main.index') }}" method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.trainer.label }}
+            {{ form.trainer(placeholder="Introduce tu nombre") }}
+            {% for error in form.trainer.errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+            <button class="boton-inicio" type="submit">Entrar en la Pokédex</button>
+        </form>
     {% else %}
-
-    <div class="bienvenida">
-
-        <p>¡Bienvenid@, {{ session.get('trainer') }}!</p>
-
-        <a href="{{ url_for('battle.listado_pokemons') }}">
-            Ir a la Pokédex
-        </a>
-
-    </div>
-
+        <div class="bienvenida">
+            <p>¡Bienvenid@, {{ session.get('trainer') }}!</p>
+            <a href="{{ url_for('battle.listado_pokemons') }}">Ir a la Pokédex</a>
+        </div>
     {% endif %}
-
 </div>
-
 {% endblock %}

@@ -134,45 +134,20 @@ detalle
 
 <section class="seccion-detalle">
 
-    <h2>Ataques</h2>
+    <h2>Movimientos</h2>
 
     <div class="lista-ataques">
 
         {% for ataque in ataques_traducidos %}
 
         <div class="ataque">
-
-            <strong>
-                {{ ataque.nombre }}
-            </strong>
-
-            <span>
-                <strong>Tipo:</strong>
-
-                <span class="tipo-pokemon tipo-{{ ataque.tipo|lower }}">
-                    {{ ataque.tipo }}
-                </span>
-            </span>
-
-            <span>
-                <strong>Potencia:</strong>
-
-                {% if ataque.potencia is not none %}
-                    {{ ataque.potencia }}
-                {% else %}
-                    No disponible
-                {% endif %}
-            </span>
-
-            <span>
-                <strong>Precisión:</strong>
-
-                {% if ataque.precision is not none %}
-                    {{ ataque.precision }}
-                {% else %}
-                    No disponible
-                {% endif %}
-            </span>
+            <strong>{{ ataque.nombre }}</strong>
+            <span><strong>Tipo:</strong> <span class="tipo-pokemon tipo-{{ ataque.tipo|lower }}">{{ ataque.tipo }}</span></span>
+            <span><strong>Potencia:</strong> {{ ataque.potencia if ataque.potencia else "Sin daño" }}</span>
+            <span><strong>Precisión:</strong> {{ ataque.precision ~ "%" if ataque.precision is not none else "Siempre acierta" }}</span>
+            {% if ataque.efecto %}
+                <span><strong>Efecto:</strong> {{ ataque.efecto }}</span>
+            {% endif %}
 
         </div>
 

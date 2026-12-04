@@ -50,11 +50,6 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-
-/* =========================
-   CABECERA
-   ========================= */
-
 .cabecera {
     display: flex;
     align-items: center;
@@ -116,11 +111,6 @@ a:focus-visible {
     object-fit: contain;
 }
 
-
-/* =========================
-   NAVEGACIÓN
-   ========================= */
-
 .navegacion {
     display: flex;
     flex-wrap: wrap;
@@ -149,11 +139,6 @@ a:focus-visible {
     box-shadow: 1px 1px 0 var(--tinta);
 }
 
-
-/* =========================
-   CAJAS PRINCIPALES
-   ========================= */
-
 .panel-inicio,
 .tarjeta-pokemon,
 .imagen-detalle,
@@ -163,11 +148,6 @@ a:focus-visible {
     border: var(--pixel) solid var(--tinta);
     box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
 }
-
-
-/* =========================
-   INICIO
-   ========================= */
 
 .inicio {
     width: 100%;
@@ -196,105 +176,6 @@ a:focus-visible {
     font-size: 27px;
 }
 
-
-/* =========================
-   ARENA DE INICIO
-   ========================= */
-
-.arena {
-    position: relative;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
-    align-items: center;
-    gap: 0 16px;
-
-    width: 90%;
-    max-width: 1000px;
-    min-height: 400px;
-
-    margin: 0 auto 18px;
-    padding: 10px 18px 12px;
-    overflow: hidden;
-
-    border: var(--pixel) solid var(--tinta);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
-
-    background: linear-gradient(
-        #cdeeff 0 38%,
-        #e6f7ff 38% 56%,
-        #8fe3c0 56% 58%,
-        #a8efc9 58%
-    );
-}
-
-.estado {
-    position: relative;
-    z-index: 3;
-
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-
-    width: min(100%, 270px);
-    padding: 8px 10px;
-
-    background-color: var(--papel);
-    border: var(--pixel) solid var(--tinta);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
-}
-
-.estado-enemigo {
-    justify-self: start;
-}
-
-.estado-aliado {
-    justify-self: end;
-}
-
-.estado strong {
-    font-family: "Press Start 2P", monospace;
-    font-size: 17px;
-    font-weight: normal;
-}
-
-.campo {
-    position: relative;
-    z-index: 2;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-self: center;
-}
-
-.campo img {
-    position: relative;
-    z-index: 2;
-
-    display: block;
-    width: 180px;
-    height: 180px;
-    object-fit: contain;
-}
-
-.suelo {
-    width: 155px;
-    height: 26px;
-    margin-top: -22px;
-
-    background-color: var(--menta);
-    border: var(--pixel) solid var(--tinta);
-    border-radius: 50%;
-    box-shadow: inset 0 -8px 0 rgba(31, 45, 61, 0.15);
-}
-
-
-/* =========================
-   BARRAS
-   ========================= */
-
 .barra {
     width: 100%;
     height: 22px;
@@ -312,11 +193,6 @@ a:focus-visible {
 .barra-relleno.alto {
     background-color: #4cd964;
 }
-
-
-/* =========================
-   PANEL DE INICIO
-   ========================= */
 
 .panel-batalla {
     display: grid;
@@ -409,11 +285,6 @@ a:focus-visible {
     color: var(--rojo);
 }
 
-
-/* =========================
-   BOTONES
-   ========================= */
-
 .boton-inicio,
 .boton-pokemon,
 .boton-volver {
@@ -466,11 +337,6 @@ a:focus-visible {
     font-size: 16px;
 }
 
-
-/* =========================
-   TÍTULO POKÉDEX
-   ========================= */
-
 .titulo-pokedex {
     width: fit-content;
     max-width: calc(100% - 30px);
@@ -488,11 +354,6 @@ a:focus-visible {
     line-height: 1.5;
     text-shadow: 3px 3px 0 var(--acento);
 }
-
-
-/* =========================
-   FORMULARIOS DE LA POKÉDEX
-   ========================= */
 
 main:has(.pokedex) > p {
     width: fit-content;
@@ -563,8 +424,6 @@ main:has(.pokedex) > form:first-of-type button {
     min-width: 180px;
 }
 
-/* Mejora: selector de comparación y campo numérico juntos */
-
 main:has(.pokedex) > form:first-of-type .filtro-estadisticas {
     grid-column: 2;
     display: flex;
@@ -611,11 +470,6 @@ main:has(.pokedex) > form:nth-of-type(2) button {
 main:has(.pokedex) > form .error {
     grid-column: 1 / -1;
 }
-
-
-/* =========================
-   LISTADO POKÉDEX
-   ========================= */
 
 .pokedex {
     display: grid;
@@ -701,11 +555,6 @@ main:has(.pokedex) > form .error {
     font-size: 12px;
 }
 
-
-/* =========================
-   COLORES DE TIPOS
-   ========================= */
-
 .tipo-normal { background-color: #e3dccb; }
 .tipo-fuego { background-color: #ff9d6e; }
 .tipo-agua { background-color: #7cc4ff; }
@@ -724,11 +573,6 @@ main:has(.pokedex) > form .error {
 .tipo-siniestro { background-color: #a0908f; }
 .tipo-acero { background-color: #c4ccd6; }
 .tipo-hada { background-color: #ffb3e0; }
-
-
-/* =========================
-   DETALLE DEL POKÉMON
-   ========================= */
 
 .detalle {
     display: grid;
@@ -884,11 +728,6 @@ main:has(.pokedex) > form .error {
     font-size: 13px;
 }
 
-
-/* =========================
-   ESTADÍSTICAS
-   ========================= */
-
 .detalle > .seccion-detalle:first-of-type {
     grid-area: estadisticas;
     min-width: 0;
@@ -936,11 +775,6 @@ main:has(.pokedex) > form .error {
     text-align: right;
     font-size: 21px;
 }
-
-
-/* =========================
-   ATAQUES DEL DETALLE
-   ========================= */
 
 .detalle > .seccion-detalle:nth-of-type(2) {
     grid-area: ataques;
@@ -1008,9 +842,6 @@ main:has(.pokedex) > form .error {
     font-size: 10px;
 }
 
-
-/* Colores pastel de ataques */
-
 .ataque:has(.tipo-normal) { background-color: #f5f0e7; }
 .ataque:has(.tipo-fuego) { background-color: #ffe3d6; }
 .ataque:has(.tipo-agua) { background-color: #dff1ff; }
@@ -1030,11 +861,6 @@ main:has(.pokedex) > form .error {
 .ataque:has(.tipo-acero) { background-color: #edf0f4; }
 .ataque:has(.tipo-hada) { background-color: #ffe7f4; }
 
-
-/* =========================
-   BOTÓN VOLVER DEL DETALLE
-   ========================= */
-
 .boton-volver {
     grid-area: volver;
     display: block;
@@ -1042,11 +868,6 @@ main:has(.pokedex) > form .error {
     max-width: 100%;
     margin: 0 auto;
 }
-
-
-/* =========================
-   FOOTER
-   ========================= */
 
 footer {
     padding: 16px;
@@ -1059,19 +880,14 @@ footer p {
     margin: 0;
 }
 
-
-/* =========================
-   PÁGINA DE BATALLA
-   ========================= */
-
-main:has(.combate) {
+main.batalla {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
     padding: 40px 20px 50px;
 }
 
-main:has(.combate) > h1 {
+main.batalla > h1 {
     margin: 0 0 18px;
     padding: 22px 26px;
     text-align: center;
@@ -1087,7 +903,7 @@ main:has(.combate) > h1 {
     text-shadow: 3px 3px 0 var(--acento);
 }
 
-main:has(.combate) > p:first-of-type {
+main.batalla > p:first-of-type {
     width: fit-content;
     max-width: 100%;
     margin: 0 auto 18px;
@@ -1099,125 +915,7 @@ main:has(.combate) > p:first-of-type {
     font-size: 24px;
 }
 
-
-/* Arena de combate */
-
-.combate {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: 1fr 1fr;
-    align-items: center;
-    gap: 10px;
-
-    min-height: 340px;
-    margin: 0 0 22px;
-    padding: 18px 20px;
-    overflow: hidden;
-
-    border: var(--pixel) solid var(--tinta);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
-
-    background: linear-gradient(
-        #cdeeff 0 38%,
-        #e6f7ff 38% 56%,
-        #8fe3c0 56% 58%,
-        #a8efc9 58%
-    );
-}
-
-.contrincante {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-}
-
-.contrincante:first-child {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-}
-
-.contrincante:last-child {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: end;
-}
-
-.contrincante:last-child h2 {
-    order: 1;
-}
-
-.contrincante:last-child p {
-    order: 2;
-}
-
-.contrincante:last-child img {
-    order: 3;
-}
-
-.contrincante h2 {
-    width: min(100%, 270px);
-    margin: 0;
-    padding: 8px 10px 4px;
-
-    background-color: var(--papel);
-    border: var(--pixel) solid var(--tinta);
-    border-bottom: 0;
-
-    font-family: "Press Start 2P", monospace;
-    font-size: 17px;
-    font-weight: normal;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.contrincante p {
-    width: min(100%, 270px);
-    margin: -8px 0 0;
-    padding: 4px 10px 8px;
-
-    background-color: var(--papel);
-    border: var(--pixel) solid var(--tinta);
-    border-top: 0;
-    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
-
-    font-size: 22px;
-    text-align: center;
-}
-
-.contrincante img {
-    display: block;
-    width: 150px;
-    height: 150px;
-    max-width: 100%;
-    object-fit: contain;
-}
-
-
-/* Mensaje del combate */
-
-main:has(.combate) > .combate + p {
-    position: relative;
-    margin: 0 0 24px;
-    padding: 12px 40px 12px 16px;
-
-    background-color: var(--papel);
-    border: var(--pixel) solid var(--tinta);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
-    font-size: 24px;
-}
-
-main:has(.combate) > .combate + p::after {
-    content: "▼";
-    position: absolute;
-    right: 12px;
-    bottom: 6px;
-    color: var(--azul);
-}
-
-main:has(.combate) > h2 {
+main.batalla > h2 {
     margin: 0 0 14px;
     font-family: "Press Start 2P", monospace;
     font-size: 18px;
@@ -1226,23 +924,17 @@ main:has(.combate) > h2 {
     text-shadow: 2px 2px 0 var(--papel);
 }
 
-
-/* Ataques de batalla */
-
-main:has(.combate) > .lista-ataques {
+main.batalla > .lista-ataques {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     margin: 0 0 28px;
 }
 
-main:has(.combate) > .lista-ataques .ataque {
+main.batalla > .lista-ataques .ataque {
     padding: 16px;
 }
 
-
-/* Botón volver de batalla */
-
-main:has(.combate) > a {
+main.batalla > a {
     display: block;
     width: fit-content;
     max-width: 100%;
@@ -1261,15 +953,11 @@ main:has(.combate) > a {
     transition: 0.15s;
 }
 
-main:has(.combate) > a:hover {
+main.batalla > a:hover {
     background-color: var(--acento);
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 var(--tinta);
 }
-
-/* =========================
-   INICIO CON ENTRENADOR
-   ========================= */
 
 .bienvenida-entrenador {
     display: flex;
@@ -1298,8 +986,6 @@ main:has(.combate) > a:hover {
     max-width: 350px;
 }
 
-/* Ajustes para pantallas pequeñas */
-
 @media (max-width: 600px) {
     .bienvenida-entrenador {
         padding: 16px;
@@ -1313,10 +999,6 @@ main:has(.combate) > a:hover {
         font-size: 12px;
     }
 }
-
-/* =========================
-   BIENVENIDA DEL ENTRENADOR
-   ========================= */
 
 .bienvenida {
     display: flex;
@@ -1376,10 +1058,6 @@ main:has(.combate) > a:hover {
     }
 }
 
-/* =========================
-   RESPONSIVE
-   ========================= */
-
 @media (max-width: 1100px) {
     .lista-ataques {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1437,26 +1115,13 @@ main:has(.combate) > a:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .combate {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        min-height: 0;
-        gap: 16px;
-    }
+    
 
-    .contrincante:first-child,
-    .contrincante:last-child {
-        grid-column: 1;
-        align-self: center;
-    }
+    
 
-    .contrincante:first-child {
-        grid-row: 1;
-    }
+    
 
-    .contrincante:last-child {
-        grid-row: 2;
-    }
+    
 }
 
 @media (max-width: 600px) {
@@ -1517,32 +1182,15 @@ main:has(.combate) > a:hover {
         font-size: 23px;
     }
 
-    .arena {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        width: 100%;
-        min-height: 340px;
-        padding: 12px;
-        gap: 8px;
-    }
+    
 
-    .estado,
-    .estado-aliado {
-        width: 100%;
-    }
+    
 
-    .estado strong {
-        font-size: 12px;
-        overflow-wrap: anywhere;
-    }
+    
 
-    .campo img {
-        width: 130px;
-        height: 130px;
-    }
+    
 
-    .suelo {
-        width: 120px;
-    }
+    
 
     .panel-batalla {
         width: 100%;
@@ -1583,7 +1231,7 @@ main:has(.combate) > a:hover {
         grid-column: 1;
     }
 
-    /* Mantener juntos el selector y el campo numérico en móvil */
+    
 
     main:has(.pokedex) > form:first-of-type .filtro-estadisticas {
         grid-column: 1;
@@ -1685,48 +1333,426 @@ main:has(.combate) > a:hover {
         font-size: 16px;
     }
 
-    main:has(.combate) {
+    main.batalla {
         padding: 30px 15px;
     }
 
-    main:has(.combate) > h1 {
+    main.batalla > h1 {
         padding: 18px 12px;
         font-size: 17px;
     }
 
-    main:has(.combate) > p:first-of-type {
+    main.batalla > p:first-of-type {
         max-width: 100%;
         text-align: center;
         font-size: 21px;
     }
 
-    .combate {
-        padding: 16px 10px;
-    }
+    
 
-    .contrincante img {
-        width: 130px;
-        height: 130px;
-    }
+    
 
-    .contrincante h2 {
-        font-size: 13px;
-    }
+    
 
-    main:has(.combate) > .combate + p {
-        font-size: 21px;
-    }
+    
 
-    main:has(.combate) > h2 {
+    main.batalla > h2 {
         font-size: 15px;
     }
 
-    main:has(.combate) > .lista-ataques {
+    main.batalla > .lista-ataques {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    main:has(.combate) > a {
+    main.batalla > a {
         padding: 13px 15px;
         font-size: 10px;
     }
+}
+
+main.batalla .titulo-batalla {
+    font-family: "VT323", monospace;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 28px 0 16px;
+}
+
+main.batalla .lista-ataques .ataque {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+main.batalla .ataque:hover {
+    transform: none;
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+
+
+
+
+
+
+
+
+main.batalla .ataque form {
+    margin-top: auto;
+}
+
+.boton-ataque {
+    width: 100%;
+    font-family: "VT323", monospace;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+main.batalla button:focus-visible {
+    outline: var(--pixel) dashed var(--azul);
+    outline-offset: 3px;
+}
+
+.historial-batalla {
+    margin-bottom: 28px;
+    padding: 16px;
+    background-color: var(--papel);
+    border: var(--pixel) solid var(--tinta);
+    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
+}
+
+.historial-batalla p {
+    margin: 0;
+}
+
+.historial-batalla ol {
+    margin: 0;
+    padding-left: 48px;
+}
+
+.historial-batalla li {
+    padding: 10px 8px;
+    border-bottom: 2px dashed var(--cielo);
+    overflow-wrap: anywhere;
+}
+
+.historial-batalla li::marker {
+    font-weight: bold;
+}
+
+.historial-batalla li:last-child {
+    background-color: var(--mantequilla);
+    border-bottom: 0;
+}
+
+.turno-autor {
+    display: block;
+    margin-bottom: 5px;
+    font-family: "VT323", monospace;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.turno-entrenador .turno-autor {
+    color: var(--azul);
+}
+
+.turno-cpu .turno-autor {
+    color: #b63838;
+}
+
+.resultado-batalla {
+    margin-bottom: 24px;
+    padding: 24px 16px;
+    border: var(--pixel) solid var(--tinta);
+    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
+    text-align: center;
+}
+
+.resultado-batalla.victoria {
+    background-color: var(--menta);
+}
+
+.resultado-batalla.derrota {
+    background-color: #ffe1df;
+}
+
+.resultado-batalla h2 {
+    margin: 0 0 14px;
+    font-family: "VT323", monospace;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.resultado-batalla p {
+    margin: 0;
+    font-size: 24px;
+}
+
+.acciones-batalla {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.acciones-batalla .boton-volver {
+    margin: 0;
+}
+
+.acciones-batalla button,
+.acciones-batalla a {
+    font-family: "VT323", monospace;
+    font-size: 22px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    
+
+    
+
+    main.batalla .titulo-batalla {
+        font-size: 26px;
+    }
+
+
+
+
+    .historial-batalla {
+        padding: 10px;
+    }
+
+    .historial-batalla ol {
+        padding-left: 40px;
+    }
+
+    .turno-autor {
+        font-size: 20px;
+    }
+
+    .resultado-batalla h2 {
+        font-size: 30px;
+    }
+
+    .resultado-batalla p {
+        font-size: 22px;
+    }
+
+    .acciones-batalla {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-batalla form,
+    .acciones-batalla button,
+    .acciones-batalla a {
+        width: 100%;
+    }
+
+}
+
+
+.inicio, main.batalla {
+    max-width: 1000px;
+}
+
+.arena {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "aliado enemigo";
+    grid-template-rows: 1fr;
+    align-items: center;
+    gap: 0 16px;
+    width: 100%;
+    min-height: 340px;
+    margin: 0 0 22px;
+    padding: 12px 20px;
+    border: var(--pixel) solid var(--tinta);
+    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
+    background: linear-gradient(#cdeeff 0 38%, #e6f7ff 38% 56%, #8fe3c0 56% 58%, #a8efc9 58%);
+}
+
+.estado {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(100%, 270px);
+    min-width: 0;
+    padding: 10px 12px;
+    background-color: var(--papel);
+    border: var(--pixel) solid var(--tinta);
+    box-shadow: var(--pixel) var(--pixel) 0 var(--tinta);
+}
+
+.estado strong {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    min-width: 0;
+}
+
+.campo img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 150px;
+    height: 150px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.suelo {
+    width: 140px;
+    max-width: 100%;
+    height: 22px;
+    margin-top: -53px;
+    background-color: var(--menta);
+    border: 3px solid var(--tinta);
+    border-radius: 50%;
+    box-shadow: inset 0 -5px 0 rgba(31, 45, 61, 0.15);
+}
+
+.barra-ps {
+    display: block;
+    width: 100%;
+    height: 18px;
+    appearance: none;
+    border: 3px solid var(--tinta);
+    border-radius: 0;
+    background-color: var(--papel);
+    color: var(--menta);
+}
+
+.barra-ps.ps-medio { color: var(--acento); }
+.barra-ps.ps-bajo { color: var(--rojo); }
+.barra-ps::-webkit-progress-bar { background-color: var(--papel); }
+.barra-ps::-webkit-progress-value { background-color: currentColor; }
+.barra-ps::-moz-progress-bar { background-color: currentColor; }
+.campo.debilitado img { opacity: 0.4; filter: grayscale(100%); }
+
+.estado-pokemon {
+    color: #b63838;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.panel-batalla { width: 100%; }
+main.batalla > .dialogo { margin-bottom: 24px; }
+
+@media (max-width: 600px) {
+    .arena { min-height: 280px; padding: 12px; gap: 8px; }
+    .estado { padding: 8px; font-size: 18px; }
+    .estado strong { font-size: 20px; }
+    .campo img { width: 120px; height: 120px; }
+    .suelo { width: 100px; height: 18px; margin-top: -42px; }
+    .estado-pokemon { font-size: 16px; }
+}
+
+.participante {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    gap: 0;
+}
+.participante-enemigo { grid-area: enemigo; align-self: start; }
+.participante-aliado { grid-area: aliado; align-self: end; }
+.estado { text-align: center; }
+.campo img { image-rendering: pixelated; }
+.inicio .panel-batalla { gap: 14px; }
+.inicio .dialogo, .inicio .bienvenida, .inicio .panel-batalla form { padding: 14px 18px; }
+.inicio .bienvenida { gap: 10px; }
+.inicio .dialogo::after { content: none; }
+.inicio .bienvenida a, .inicio .panel-batalla .boton-inicio {
+    font-family: "VT323", monospace;
+    font-size: 22px;
+    padding: 10px 16px;
+}
+.ataque > strong {
+    font-family: "VT323", monospace;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+.ataque > span { display: block; margin: 3px 0; font-size: 18px; }
+.ataque .tipo-pokemon { font-family: "VT323", monospace; font-size: 16px; }
+main.batalla .ataque > strong { font-size: 28px; }
+main.batalla .ataque > span { font-size: 20px; }
+main.batalla .ataque form { padding-top: 8px; }
+@media (max-width: 600px) {
+    .arena { min-height: 300px; }
+    .estado strong { font-size: 18px; }
+    .estado { font-size: 16px; }
+    main.batalla .ataque > strong { font-size: 24px; }
+    main.batalla .ataque > span { font-size: 18px; }
+}
+
+main.batalla .lista-ataques .ataque {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    align-items: center;
+}
+
+main.batalla .ataque > strong {
+    grid-column: 1 / -1;
+}
+
+main.batalla .ataque > span {
+    grid-column: 1;
+}
+
+main.batalla .ataque form {
+    grid-column: 2;
+    grid-row: 2 / 5;
+    align-self: end;
+    margin: 0;
+    padding: 0;
+}
+
+main.batalla .boton-ataque {
+    width: auto;
+    padding: 10px 16px;
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+
+    main.batalla .lista-ataques .ataque {
+        grid-template-columns: 1fr;
+    }
+
+    main.batalla .ataque form {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 8px;
+    }
+
+    main.batalla .boton-ataque {
+        width: 100%;
+    }
+
+}
+
+.boton-nueva-batalla::before {
+    content: none;
+}
+
+.boton-nueva-batalla::after {
+    content: "▶";
+    margin-left: 10px;
 }
